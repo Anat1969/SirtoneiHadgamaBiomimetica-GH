@@ -1,0 +1,128 @@
+/* תשריטים. כל סצנה מחזירה SVG אחד עם שתי תמונות: הטבע (שלב 0) והבניין (שלב 1 והלאה).
+   data-part="N": החלק שנולד בשלב N. data-fail="N": סימון התקלה של שלב N. */
+
+const t = (x, y, s, cls = "") =>
+  `<text x="${x}" y="${y}" class="lbl ${cls}">${s}</text>`;
+
+function ventilation() {
+  const floors = [222, 295, 368];
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF3FA"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/>
+    </linearGradient>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6L6 0" stroke="#1F7A4D" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: המחילה -->
+  <g class="pic pic-nature">
+    <path d="M0 300H150l50-14 50 14H540l60-62 60 62H800V520H0Z" fill="url(#soil)"/>
+    <path d="M0 300H150l50-14 50 14H540l60-62 60 62H800" fill="none" stroke="#111" stroke-width="2.5"/>
+    <path d="M200 290V400q0 34 34 34H566q34 0 34-34V242" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+    <path class="flow" d="M200 250V400q0 34 34 34H566q34 0 34-34V190q0-30 40-30H780"/>
+    <g class="wind">
+      <path class="w fast" d="M20 190H560M660 190H780"/>
+      <path class="w fast" d="M20 150H780"/>
+      <path class="w slow" d="M20 268H140M270 268H500"/>
+    </g>
+    ${t(470, 132, "תלולית גבוהה: רוח מהירה, לחץ נמוך")}
+    ${t(60, 248, "תלולית שטוחה: אוויר טרי נכנס")}
+    ${t(300, 470, "מחילה באורך 10 עד 30 מטר", "dim")}
+  </g>
+
+  <!-- היישום: הבניין -->
+  <g class="pic pic-build">
+    <rect x="0" y="440" width="800" height="80" fill="url(#soil)"/>
+    <path d="M0 440H800" stroke="#111" stroke-width="2.5"/>
+    <rect x="252" y="152" width="312" height="288" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    ${floors.map(y => `<path d="M252 ${y}H508" stroke="#111" stroke-width="1.5"/>`).join("")}
+    <rect x="508" y="60" width="38" height="380" fill="#F1F1EF" stroke="#111" stroke-width="2"/>
+    <path d="M508 400v26M508 330v26M508 257v26M508 184v26" stroke="#F1F1EF" stroke-width="5"/>
+    <path d="M252 398v28" stroke="#fff" stroke-width="6"/>
+
+    <g class="wind">
+      <path class="w fast" d="M20 40H480M580 40H780"/>
+      <path class="w fast" d="M20 84H470"/>
+      <path class="w slow" d="M20 300H230"/>
+      <path class="w slow" d="M20 372H200"/>
+    </g>
+
+    <path class="flow" d="M120 412H527V40q0-22 40-22H780"/>
+    ${[195, 268, 341].map(y => `<path class="flow branch" d="M430 ${y}H527"/>`).join("")}
+
+    <!-- 2: אין רוח -->
+    <g data-fail="2">${t(60, 200, "אין רוח", "bad")}</g>
+    <g data-part="2">
+      <rect x="508" y="60" width="38" height="92" fill="#1D1D1D"/>
+      <circle cx="660" cy="96" r="20" fill="#FFE45C" stroke="#111" stroke-width="1.5"/>
+      <path d="M632 96H560M640 116l-56 24" stroke="#E0A800" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="527" cy="176" r="13" fill="#fff" stroke="#1F7A4D" stroke-width="3"/>
+      <path class="fan" d="M527 165v22M516 176h22" stroke="#1F7A4D" stroke-width="3"/>
+      ${t(574, 181, "מאוורר גיבוי", "good")}
+      ${t(574, 150, "ראש פיר כהה", "good")}
+    </g>
+
+    <!-- 3: הרוח מתהפכת -->
+    <g data-fail="3">
+      <path d="M780 40H580" stroke="#C8321E" stroke-width="3"/>
+      <path d="M592 32l-14 8 14 8" fill="none" stroke="#C8321E" stroke-width="3"/>
+      ${t(600, 24, "משב נגדי", "bad")}
+    </g>
+    <g data-part="3">
+      <path d="M494 60h66l-12-20h-42Z" fill="#fff" stroke="#1F7A4D" stroke-width="3"/>
+      <path d="M498 30h58" stroke="#1F7A4D" stroke-width="4"/>
+      <path d="M510 214l34-14" stroke="#1F7A4D" stroke-width="4"/>
+      ${t(574, 60, "כיפה לכל כיוון", "good")}
+      ${t(574, 214, "מדף אל־חוזר", "good")}
+    </g>
+
+    <!-- 4: הרחוב נכנס -->
+    <g data-fail="4">
+      <rect x="92" y="414" width="70" height="20" fill="#555"/>
+      <circle cx="108" cy="436" r="7" fill="#111"/><circle cx="146" cy="436" r="7" fill="#111"/>
+      <g class="soot"><circle cx="180" cy="408" r="4"/><circle cx="204" cy="398" r="3"/><circle cx="222" cy="414" r="4"/><circle cx="196" cy="420" r="3"/><circle cx="238" cy="404" r="3"/></g>
+      ${t(60, 384, "פיח מהרחוב", "bad")}
+    </g>
+    <g data-part="4">
+      <rect x="244" y="394" width="16" height="36" fill="url(#mesh)" stroke="#1F7A4D" stroke-width="2"/>
+      <path d="M150 440V372" stroke="#111" stroke-width="3"/>
+      <circle cx="150" cy="346" r="42" fill="#DDEBDD" stroke="#1F7A4D" stroke-width="2"/>
+      <circle cx="196" cy="366" r="26" fill="#DDEBDD" stroke="#1F7A4D" stroke-width="2"/>
+      ${t(60, 290, "חצר מוצלת ומסנן", "good")}
+    </g>
+
+    <!-- 5: חורף -->
+    <g data-fail="5">
+      <path class="heat" d="M516 20q8-10 0-20M530 20q8-10 0-20M544 20q8-10 0-20"/>
+      ${t(600, 24, "החום בורח", "bad")}
+    </g>
+    <g data-part="5">
+      <path d="M510 252h34" stroke="#1F7A4D" stroke-width="5"/>
+      <circle cx="527" cy="252" r="4" fill="#1F7A4D"/>
+      ${t(574, 257, "תריס מווסת", "good")}
+    </g>
+
+    <!-- 6: שריפה -->
+    <g data-fail="6">
+      <path class="smoke" d="M300 404H527V268H380"/>
+      ${t(280, 392, "עשן עולה בפיר", "bad")}
+    </g>
+    <g data-part="6">
+      ${[190, 263, 336, 406].map(y => `<rect x="500" y="${y}" width="14" height="14" fill="#1F7A4D"/>`).join("")}
+      ${t(574, 350, "מדף אש בכל קומה", "good")}
+    </g>
+
+    ${t(196, 468, "קליטה נמוכה", "dim")}
+    ${t(580, 468, "פיר מעל קו הגגות", "dim")}
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation };
