@@ -127,6 +127,32 @@ function renderMap() {
     <h1>${FILES.length} מנגנונים פתוחים מתוך ${SOURCES.length}</h1>
     <p>אותו סדר כמו בביומימטיקה: אתגר, תת־נושא, ושלושה מקורות. בכל תיק רואים איך הגילוי הופך למנגנון, תקלה אחר תקלה.</p>
   </section>
+  <section class="status">
+    <h2>מה יש ומה חסר</h2>
+    <div class="tally">
+      ${[[FILES.length, "מנגנונים"], [FILES.filter(f => PLACES[f.key]).length, "הדמיות במקום"], [FILES.filter(f => PLACES[f.key]?.photo).length, "תמונות מציאותיות"], [SOURCES.length - FILES.length, "מקורות שעוד לא נפתחו"]]
+        .map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join("")}
+    </div>
+    <div class="table">
+      <div class="tr th"><span>אתגר</span><span>מקור</span><span>מנגנון</span><span>הדמיה במקום</span><span>תמונה</span></div>
+      ${CATALOG.map(t => {
+        const open = FILES.filter(f => sourceOf(f.key).topic === t);
+        if (!open.length) return `<div class="tr"><span>${t.name}</span><span class="no">אין תיק פתוח</span><span class="no">חסר</span><span class="no">חסר</span><span class="no">חסר</span></div>`;
+        return open.map(f => {
+          const pl = PLACES[f.key];
+          return `<div class="tr"><span>${t.name}</span><span>${sourceOf(f.key).name}</span>
+            <a class="yes" href="#${f.key}/0">יש</a>
+            ${pl ? `<a class="yes" href="#${f.key}/place">יש</a>` : `<span class="no">חסר</span>`}
+            ${pl?.photo ? `<a class="yes" href="#${f.key}/place">יש</a>` : `<span class="no">חסר</span>`}</div>`;
+        }).join("");
+      }).join("")}
+    </div>
+    <p class="nextline"><span class="mono">איך ממשיכים</span>
+      ${[FILES.find(f => !PLACES[f.key]) && `הדמיה במקום: ${sourceOf(FILES.find(f => !PLACES[f.key]).key).name}`,
+         FILES.find(f => PLACES[f.key] && !PLACES[f.key].photo) && `תמונה מציאותית: ${sourceOf(FILES.find(f => PLACES[f.key] && !PLACES[f.key].photo).key).name}`,
+         next && `המנגנון הבא בתור: ${next.name} (${next.topic.name})`].filter(Boolean).map(x => `<span>${x}</span>`).join("")}
+    </p>
+  </section>
   <section class="map">
     ${CATALOG.map(t => `
     <div class="topic">
@@ -138,7 +164,7 @@ function renderMap() {
         ${KINGDOMS.map(([k]) => {
           const x = s.sources.find(y => y.kingdom === k);
           if (!x) return `<span class="cell"></span>`;
-          if (fileOf(x.key)) return `<a class="cell ready" href="#${x.key}/0" title="${x.strategy}">${x.name}</a>`;
+          if (fileOf(x.key)) return `<a class="cell ready ${PLACES[x.key] ? "placed" : ""}" href="#${x.key}/0" title="${x.strategy}">${x.name}</a>`;
           return `<span class="cell ${next && next.key === x.key ? "next" : ""}" title="${x.strategy}">${x.name}</span>`;
         }).join("")}
       </div>`).join("")}
@@ -146,6 +172,7 @@ function renderMap() {
   </section>
   <section class="maplegend">
     <span><span class="cell ready" style="background:var(--ink);color:#fff">תיק פתוח</span></span>
+    <span><span class="cell ready placed" style="background:var(--ink);color:#fff">תיק עם הדמיה במקום</span></span>
     <span><span class="cell next">הבא בתור</span></span>
     <span><span class="cell">עוד לא נפתח</span></span>
     <a class="cell ready" href="${BIOMATIC}" target="_blank" rel="noopener">אל מהטבע אל הבניין</a>
@@ -229,9 +256,15 @@ function renderPlace() {
     <p>${p.lead}</p>
   </section>
   <section class="place">
-    <figure class="compare" style="--pos:50%">
-      <div class="layer">${p.before.svg()}</div>
-      <div class="layer top">${p.after.svg()}</div>
+    ${p.photo ? `<div class="modes">
+      <button type="button" data-mode="photo" class="active">תמונה</button>
+      <button type="button" data-mode="draw">חתך</button>
+    </div>` : ""}
+    <figure class="compare" style="--pos:50%" data-mode="${p.photo ? "photo" : "draw"}">
+      <div class="layer draw-l">${p.before.svg()}</div>
+      <div class="layer top draw-l">${p.after.svg()}</div>
+      ${p.photo ? `<div class="layer photo-l"><img src="${p.photo.before}" alt="${p.before.label}"></div>
+      <div class="layer top photo-l"><img src="${p.photo.after}" alt="${p.after.label}"></div>` : ""}
       <span class="cut"></span>
       <span class="tag tag-before">${p.before.label}</span>
       <span class="tag tag-after">${p.after.label}</span>
@@ -241,6 +274,7 @@ function renderPlace() {
       <input type="range" id="pos" min="0" max="100" value="50" aria-label="מעבר בין היום למוצע">
       <button type="button" data-pos="0">${p.before.label}</button>
     </div>
+    ${p.photo ? `<small class="photonote">${p.photo.note}</small>` : ""}
     <div class="two">
       <div><span class="mono">${p.after.label}</span>${list(p.after.points)}</div>
       <div><span class="mono">${p.before.label}</span>${list(p.before.points)}</div>
@@ -270,6 +304,10 @@ function renderPlace() {
   const set = v => { range.value = v; fig.style.setProperty("--pos", v + "%"); };
   range.addEventListener("input", () => set(range.value));
   stage.querySelectorAll("[data-pos]").forEach(b => b.addEventListener("click", () => set(b.dataset.pos)));
+  stage.querySelectorAll("[data-mode]:not(.compare)").forEach(b => b.addEventListener("click", () => {
+    fig.dataset.mode = b.dataset.mode;
+    stage.querySelectorAll(".modes button").forEach(x => x.classList.toggle("active", x === b));
+  }));
   stage.querySelector("#print").addEventListener("click", () => print());
 }
 
