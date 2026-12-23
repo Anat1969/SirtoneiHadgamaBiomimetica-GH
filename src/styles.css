@@ -74,7 +74,7 @@ figcaption { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 16px; font-
 .key.air { --c: var(--air); } .key.wind { --c: #9AA3AE; } .key.bad { --c: var(--bad); } .key.good { --c: var(--good); }
 
 /* התשריט */
-.lbl { font-family: var(--sans); font-size: 15px; font-weight: 500; fill: var(--ink); direction: rtl; text-anchor: end; }
+.lbl { paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 4px; font-family: var(--sans); font-size: 15px; font-weight: 500; fill: var(--ink); direction: rtl; text-anchor: end; }
 .lbl.dim { fill: var(--dim); font-weight: 400; font-size: 13px; }
 .lbl.bad { fill: var(--bad); font-weight: 600; }
 .lbl.good { fill: var(--good); font-weight: 600; }
@@ -93,6 +93,15 @@ figcaption { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 16px; font-
 .scene[data-flow="dirty"] .flow { stroke: #555; }
 .scene[data-flow="over"] .flow { animation-duration: .35s; stroke: var(--bad); }
 .scene[data-flow="smoke"] .flow { opacity: .25; }
+.scene[data-flow="clogged"] .flow { opacity: .1; animation-play-state: paused; }
+.scene[data-flow="full"] .seep, .scene[data-flow="flood"] .seep { opacity: 0; }
+.water { transform-box: fill-box; transform-origin: bottom; transform: scaleY(.18); transition: transform 1.4s; }
+.scene[data-flow="full"] .water, .scene[data-flow="flood"] .water { transform: scaleY(1); }
+.rain path { fill: none; stroke: #9AA3AE; stroke-width: 2; stroke-dasharray: 10 14; animation: wind .7s linear infinite; }
+.scene[data-flow="flood"] .rain path { stroke-width: 4; stroke: var(--air); }
+.runoff { fill: none; stroke: var(--bad); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 16; animation: flow .5s linear infinite; }
+.soot.drop circle { animation-name: sink; }
+@keyframes sink { from { transform: translateY(-24px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(24px); opacity: 0; } }
 [data-part], [data-fail] { opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; }
 [data-part].on, [data-fail].on { opacity: 1; visibility: visible; }
 [data-part].on:not(.new) .lbl { opacity: .0; }
@@ -127,4 +136,29 @@ mark { background: linear-gradient(transparent 55%, var(--mark) 55%); padding: 0
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
+}
+
+/* המפה: אותו סדר כמו בביומימטיקה */
+.map { display: block; columns: 2; column-gap: 32px; }
+.topic { break-inside: avoid; margin-bottom: 16px; }
+.topic h2 { font-weight: 300; font-size: 20px; display: flex; align-items: baseline; gap: 8px; padding-bottom: 4px; box-shadow: inset 0 -1px 0 var(--ink); margin-bottom: 4px; }
+.subrow { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; padding: 3px 0; }
+.subrow > span:first-child { font-size: 13px; color: var(--dim); align-self: center; }
+.cell { font-size: 13px; padding: 5px 8px; background: var(--mist); color: #8A8A85; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.cell.ready { background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
+a.cell.ready:hover { transform: translateY(-2px); box-shadow: var(--lift); }
+a.cell.ready:active { transform: translateY(1px); }
+.cell.next { background: linear-gradient(transparent 55%, var(--mark) 55%); color: var(--ink); }
+.kings { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 6px; }
+.maplegend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--dim); align-items: center; }
+.maplegend .cell { display: inline-block; }
+.crumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 13px; color: var(--dim); margin-bottom: 4px; }
+.crumb a { color: var(--ink); text-decoration: none; padding: 2px 8px; background: var(--mist); transition: transform .15s, box-shadow .15s; }
+.crumb a:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+@media (max-width: 860px) {
+  .map { columns: 1; }
+  .subrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .subrow > span:first-child { grid-column: 1 / -1; padding-top: 6px; }
+  .kings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kings > span:first-child { display: none; }
 }

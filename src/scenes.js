@@ -125,4 +125,123 @@ function ventilation() {
 </svg>`;
 }
 
-export const SCENES = { ventilation };
+function paving() {
+  const gaps = [147, 247, 347, 447, 547, 647];
+  const blocks = Array.from({ length: 12 }, (_, i) => 100 + 50 * i);
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9EEF4"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2F8FB"/><stop offset="1" stop-color="#D5E7F0"/>
+    </linearGradient>
+    <pattern id="stones" width="26" height="22" patternUnits="userSpaceOnUse">
+      <rect width="26" height="22" fill="#F4F2EE"/>
+      <path d="M2 8l5-5 7 2 2 6-6 5-7-2Z M16 14l5-3 4 3-1 6-6 1Z" fill="#CFCBC2" stroke="#9D988D" stroke-width=".8"/>
+    </pattern>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6L6 0" stroke="#1F7A4D" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: הספוג -->
+  <g class="pic pic-nature">
+    <rect width="800" height="520" fill="url(#sea)"/>
+    <rect y="450" width="800" height="70" fill="url(#soil)"/>
+    <path d="M0 450H800" stroke="#111" stroke-width="2.5"/>
+    <path d="M310 450C270 330 300 220 340 170H460C500 220 530 330 490 450Z" fill="#E8CDAF" stroke="#111" stroke-width="2.5"/>
+    <path d="M352 450C334 340 352 240 372 172H428C448 240 466 340 448 450Z" fill="#D5E7F0" stroke="#111" stroke-width="1.5"/>
+    ${[250, 310, 370, 425].map(y => `<path class="flow branch" d="M190 ${y}H372"/><path class="flow branch" d="M610 ${y}H428"/>`).join("")}
+    <path class="flow" d="M400 430V40"/>
+    ${t(30, 150, "נקבוביות קטנות בכל הגוף: המים נכנסים")}
+    ${t(440, 80, "פתח פליטה אחד רחב: המים יוצאים")}
+    ${t(280, 490, "הגוף הוא בעיקר חלל", "dim")}
+  </g>
+
+  <!-- היישום: חתך רחוב -->
+  <g class="pic pic-build">
+    <g class="rain">${[130, 200, 270, 340, 410, 480, 550, 620, 690].map((x, i) => `<path d="M${x} ${10 + (i % 3) * 14}V186"/>`).join("")}</g>
+    <path d="M0 200H100V380H700V200H800V520H0Z" fill="url(#soil)"/>
+    <rect x="100" y="238" width="600" height="142" fill="url(#stones)"/>
+    <rect class="water" x="100" y="238" width="600" height="142" fill="#2F6FDE" opacity=".3"/>
+    <rect x="100" y="224" width="600" height="14" fill="#E9E5DC"/>
+    ${blocks.map(x => `<rect x="${x}" y="200" width="44" height="24" fill="#fff" stroke="#111" stroke-width="2"/>`).join("")}
+    <path d="M0 200H100M700 200H800" stroke="#111" stroke-width="2.5"/>
+    <path d="M100 224V380H700V224" fill="none" stroke="#111" stroke-width="2"/>
+    <circle cx="748" cy="436" r="24" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <path d="M700 372L736 414" stroke="#111" stroke-width="7"/>
+    <path d="M700 372L736 414" stroke="#fff" stroke-width="3"/>
+
+    ${gaps.map(x => `<path class="flow branch in" d="M${x} 190V366"/>`).join("")}
+    ${[200, 400, 600].map(x => `<path class="flow branch seep" d="M${x} 384V436"/>`).join("")}
+    <path class="flow out" d="M120 372H700L742 422"/>
+
+    <!-- 2: סתימה -->
+    <g data-fail="2">
+      ${gaps.map(x => `<rect x="${x - 6}" y="196" width="12" height="8" fill="#7A5A3A"/>`).join("")}
+      <path class="runoff" d="M110 192H790"/>
+      ${t(120, 120, "המישקים נסתמו: המים זורמים על פני השטח", "bad")}
+    </g>
+    <g data-part="2">
+      ${gaps.map(x => `<rect x="${x - 3}" y="200" width="6" height="24" fill="#1F7A4D"/>`).join("")}
+      ${t(120, 470, "מישקים רחבים עם חצץ שנשאב ומוחלף", "good")}
+    </g>
+
+    <!-- 3: קרקע חרסיתית -->
+    <g data-fail="3">
+      <path d="M100 384H700" stroke="#C8321E" stroke-width="5"/>
+      ${t(120, 430, "קרקע חרסיתית: המים לא מחלחלים", "bad")}
+    </g>
+    <g data-part="3">
+      <path d="M108 372H700" stroke="#1F7A4D" stroke-width="7" stroke-dasharray="14 5"/>
+      ${t(120, 470, "צינור ניקוז מחורר בתחתית המאגר", "good")}
+    </g>
+
+    <!-- 4: נגר מזוהם -->
+    <g data-fail="4">
+      <rect x="250" y="168" width="90" height="24" fill="#555"/>
+      <circle cx="270" cy="194" r="8" fill="#111"/><circle cx="320" cy="194" r="8" fill="#111"/>
+      <g class="soot drop"><circle cx="247" cy="250" r="4"/><circle cx="347" cy="290" r="4"/><circle cx="347" cy="340" r="3"/><circle cx="247" cy="320" r="3"/><circle cx="400" cy="410" r="4"/></g>
+      ${t(120, 120, "שמן ופיח מהכביש יורדים אל מי התהום", "bad")}
+    </g>
+    <g data-part="4">
+      <rect x="100" y="224" width="600" height="14" fill="url(#mesh)" stroke="#1F7A4D" stroke-width="1.5"/>
+      ${t(120, 470, "שכבת סינון מעל המאגר", "good")}
+    </g>
+
+    <!-- 5: סופה חריגה -->
+    <g data-fail="5">
+      <rect x="100" y="184" width="600" height="16" fill="#2F6FDE" opacity=".45"/>
+      ${t(120, 120, "סופה חריגה: המאגר מלא והרחוב מוצף", "bad")}
+    </g>
+    <g data-part="5">
+      <path d="M700 250H730V412" fill="none" stroke="#1F7A4D" stroke-width="7"/>
+      ${t(120, 470, "גלישת חירום מראש המאגר אל הביוב", "good")}
+    </g>
+
+    <!-- 6: עומס -->
+    <g data-fail="6">
+      <rect x="380" y="130" width="170" height="56" fill="#555"/>
+      <circle cx="410" cy="190" r="10" fill="#111"/><circle cx="520" cy="190" r="10" fill="#111"/>
+      <path d="M465 244v60M450 290l15 18 15-18" fill="none" stroke="#C8321E" stroke-width="4"/>
+      ${t(120, 120, "משאית: מאגר שכולו חלל שוקע", "bad")}
+    </g>
+    <g data-part="6">
+      <path d="M100 308H700" stroke="#1F7A4D" stroke-width="4" stroke-dasharray="3 7"/>
+      ${t(120, 470, "אגרגט זוויתי שננעל, ורשת ייצוב", "good")}
+    </g>
+
+    ${t(450, 60, "ריצוף מנוקב: קולט בכל נקודה", "dim")}
+    ${t(540, 500, "מוצא צר אל הביוב", "dim")}
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving };
+

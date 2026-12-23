@@ -1,14 +1,35 @@
 import "./styles.css";
 import { FILES, LEVELS } from "./data.js";
 import { SCENES } from "./scenes.js";
+import CATALOG from "./catalog.json";
 
+const BIOMATIC = "https://biomatic-weld.vercel.app";
+const KINGDOMS = [["animal", "חי"], ["plant", "צומח"], ["mineral", "דומם"]];
 const stage = document.getElementById("stage");
 const filesNav = document.getElementById("files");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FAIL_MS = 2200;
 const PLAY_MS = 5200;
 
-let file = FILES[0];
+/* כל מקור בקטלוג, עם הנושא ותת־הנושא שלו */
+const SOURCES = CATALOG.flatMap(t => t.subs.flatMap(s =>
+  s.sources.map(x => ({ ...x, topic: t, sub: s }))));
+const fileOf = key => FILES.find(f => f.key === key);
+const sourceOf = key => SOURCES.find(x => x.key === key);
+
+/* הבא בתור: עוברים לאתגר הבא אחרי התיק האחרון, ולוקחים בו את המקור הראשון שעוד לא נפתח */
+function nextInLine() {
+  const last = sourceOf(FILES[FILES.length - 1].key);
+  const start = CATALOG.indexOf(last.topic);
+  for (let i = 1; i <= CATALOG.length; i++) {
+    const t = CATALOG[(start + i) % CATALOG.length];
+    const hit = SOURCES.find(x => x.topic === t && !fileOf(x.key));
+    if (hit) return hit;
+  }
+  return null;
+}
+
+let file = null;
 let step = 0;
 let phase = "fix";
 let failTimer = null;
@@ -16,9 +37,9 @@ let playTimer = null;
 
 function readHash() {
   const [k, s] = decodeURIComponent(location.hash.slice(1)).split("/");
-  file = FILES.find(f => f.key === k) || FILES[0];
+  file = fileOf(k) || null;
   const n = parseInt(s, 10);
-  step = Number.isFinite(n) ? Math.min(Math.max(n, 0), file.steps.length - 1) : 0;
+  step = file && Number.isFinite(n) ? Math.min(Math.max(n, 0), file.steps.length - 1) : 0;
 }
 
 function go(n) {
@@ -78,6 +99,7 @@ function setPlaying(on) {
   clearInterval(playTimer);
   playTimer = null;
   const b = stage.querySelector("#play");
+  if (!b) return;
   b.textContent = on ? "עצירה" : "הפעלה";
   b.classList.toggle("active", on);
   if (!on) return;
@@ -88,12 +110,53 @@ function setPlaying(on) {
   }, PLAY_MS);
 }
 
-function render() {
-  filesNav.innerHTML = FILES.map(f =>
-    `<a href="#${f.key}/0" class="${f === file ? "current" : ""}"><span class="mono">${f.topic}</span>${f.name}</a>`).join("");
+function renderNav() {
+  filesNav.innerHTML = `<a href="#" class="${file ? "" : "current"}">המפה</a>` + FILES.map(f => {
+    const src = sourceOf(f.key);
+    return `<a href="#${f.key}/0" class="${f === file ? "current" : ""}"><span class="mono">${src.topic.name}</span>${src.name}</a>`;
+  }).join("");
+}
 
+function renderMap() {
+  const next = nextInLine();
   stage.innerHTML = `
   <section class="head">
+    <h1>${FILES.length} מנגנונים פתוחים מתוך ${SOURCES.length}</h1>
+    <p>אותו סדר כמו בביומימטיקה: אתגר, תת־נושא, ושלושה מקורות. בכל תיק רואים איך הגילוי הופך למנגנון, תקלה אחר תקלה.</p>
+  </section>
+  <section class="map">
+    ${CATALOG.map(t => `
+    <div class="topic">
+      <h2>${t.name}<span class="mono">${t.subs.flatMap(s => s.sources).filter(x => fileOf(x.key)).length} מתוך ${t.subs.flatMap(s => s.sources).length}</span></h2>
+      <div class="kings"><span></span>${KINGDOMS.map(k => `<span class="mono">${k[1]}</span>`).join("")}</div>
+      ${t.subs.map(s => `
+      <div class="subrow">
+        <span>${s.name}</span>
+        ${KINGDOMS.map(([k]) => {
+          const x = s.sources.find(y => y.kingdom === k);
+          if (!x) return `<span class="cell"></span>`;
+          if (fileOf(x.key)) return `<a class="cell ready" href="#${x.key}/0" title="${x.strategy}">${x.name}</a>`;
+          return `<span class="cell ${next && next.key === x.key ? "next" : ""}" title="${x.strategy}">${x.name}</span>`;
+        }).join("")}
+      </div>`).join("")}
+    </div>`).join("")}
+  </section>
+  <section class="maplegend">
+    <span><span class="cell ready" style="background:var(--ink);color:#fff">תיק פתוח</span></span>
+    <span><span class="cell next">הבא בתור</span></span>
+    <span><span class="cell">עוד לא נפתח</span></span>
+    <a class="cell ready" href="${BIOMATIC}" target="_blank" rel="noopener">אל מהטבע אל הבניין</a>
+  </section>`;
+}
+
+function renderFile() {
+  const src = sourceOf(file.key);
+  stage.innerHTML = `
+  <section class="head">
+    <div class="crumb">
+      <a href="#">המפה</a><span>${src.topic.name}</span><span>${src.sub.name}</span><span>${src.name}</span>
+      <a href="${BIOMATIC}/#${src.topic.key}/${src.sub.key}" target="_blank" rel="noopener">המקור בביומימטיקה</a>
+    </div>
     <h1>${file.insight}</h1>
     <p>${file.lead}</p>
   </section>
@@ -113,7 +176,7 @@ function render() {
     <figure class="draw">
       ${SCENES[file.scene]()}
       <figcaption>
-        <span class="key air">אוויר</span><span class="key wind">רוח</span>
+        <span class="key air">זרימה</span><span class="key wind">רוח וגשם</span>
         <span class="key bad">תקלה</span><span class="key good">חלק שנולד</span>
       </figcaption>
     </figure>
@@ -146,13 +209,22 @@ function render() {
   enter();
 }
 
+function render() {
+  clearTimeout(failTimer);
+  clearInterval(playTimer);
+  playTimer = null;
+  renderNav();
+  if (file) renderFile(); else renderMap();
+  scrollTo(0, 0);
+}
+
 addEventListener("hashchange", () => {
   const prev = file;
   readHash();
-  if (file !== prev) render(); else enter();
+  if (file !== prev || !file) render(); else enter();
 });
 addEventListener("keydown", e => {
-  if (e.target.closest("ai-menu, input, textarea")) return;
+  if (!file || e.target.closest("ai-menu, input, textarea")) return;
   if (e.key === "ArrowLeft") go(step + 1);
   if (e.key === "ArrowRight") go(step - 1);
 });

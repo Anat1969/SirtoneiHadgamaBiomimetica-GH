@@ -1,0 +1,620 @@
+[
+ {
+  "key": "climate",
+  "name": "אקלים",
+  "subs": [
+   {
+    "key": "passive-cooling",
+    "name": "צינון פסיבי בעיר החמה",
+    "sources": [
+     {
+      "key": "termite",
+      "kingdom": "animal",
+      "name": "תל הטרמיטים",
+      "strategy": "פריקת חום בהסעה"
+     },
+     {
+      "key": "limestone",
+      "kingdom": "mineral",
+      "name": "אבן גיר נקבובית",
+      "strategy": "השהיה במסה נקבובית"
+     },
+     {
+      "key": "baobab",
+      "kingdom": "plant",
+      "name": "עץ הבאובאב",
+      "strategy": "הצללה ואגירת מים"
+     }
+    ]
+   },
+   {
+    "key": "envelope-cooling",
+    "name": "קירור מעטפת הבניין",
+    "sources": [
+     {
+      "key": "silver-ant",
+      "kingdom": "animal",
+      "name": "נמלת הכסף הסהרתית",
+      "strategy": "החזרה וקרינה לשמים"
+     },
+     {
+      "key": "lotus",
+      "kingdom": "plant",
+      "name": "עלה הלוטוס",
+      "strategy": "משטח דוחה שמנקה את עצמו"
+     },
+     {
+      "key": "phase-change",
+      "kingdom": "mineral",
+      "name": "הקרח הנמס",
+      "strategy": "אגירה סמויה בטמפרטורה קבועה"
+     }
+    ]
+   },
+   {
+    "key": "pedestrian-comfort",
+    "name": "נוחות תרמית להולכי רגל",
+    "sources": [
+     {
+      "key": "acacia",
+      "kingdom": "plant",
+      "name": "שיטת המטרייה",
+      "strategy": "צל מנוקד עם זרימה מתחתיו"
+     },
+     {
+      "key": "canyon",
+      "kingdom": "mineral",
+      "name": "גיא הסלע והמערה",
+      "strategy": "צל עמוק ומסה קרה"
+     },
+     {
+      "key": "camel",
+      "kingdom": "animal",
+      "name": "הגמל",
+      "strategy": "תנוחה מול השמש וטווח סבילות"
+     }
+    ]
+   },
+   {
+    "key": "passive-ventilation",
+    "name": "אוורור פסיבי",
+    "sources": [
+     {
+      "key": "prairie-dog",
+      "kingdom": "animal",
+      "name": "כלב הערבות",
+      "strategy": "הפרש לחצים בין שני פתחים"
+     },
+     {
+      "key": "saguaro",
+      "kingdom": "plant",
+      "name": "הסהוארו המצולע",
+      "strategy": "צלעות שמנתבות אוויר"
+     },
+     {
+      "key": "breathing-cave",
+      "kingdom": "mineral",
+      "name": "המערה הנושמת",
+      "strategy": "קדם־מיזוג במסה קבורה"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "water",
+  "name": "מים",
+  "subs": [
+   {
+    "key": "runoff",
+    "name": "ניהול נגר",
+    "sources": [
+     {
+      "key": "sea-sponge",
+      "kingdom": "animal",
+      "name": "הספוג הימי",
+      "strategy": "הרבה פתחים קטנים, מעט פתחים גדולים"
+     },
+     {
+      "key": "mangrove",
+      "kingdom": "plant",
+      "name": "שורשי המנגרוב",
+      "strategy": "האטה ולכידת סחף"
+     },
+     {
+      "key": "alluvial-fan",
+      "kingdom": "mineral",
+      "name": "מניפת הסחף",
+      "strategy": "פרישה, מיון וחלחול"
+     }
+    ]
+   },
+   {
+    "key": "treatment",
+    "name": "טיהור מים",
+    "sources": [
+     {
+      "key": "mussels",
+      "kingdom": "animal",
+      "name": "מצע המידיות",
+      "strategy": "סינון בשאיבה והעברה לקרקעית"
+     },
+     {
+      "key": "reed-bed",
+      "kingdom": "plant",
+      "name": "ערוגת הקנים",
+      "strategy": "בית גידול לחיידקים מטהרים"
+     },
+     {
+      "key": "hyporheic",
+      "kingdom": "mineral",
+      "name": "קרקעית החלוקים",
+      "strategy": "מעבר מאולץ דרך מצע גס"
+     }
+    ]
+   },
+   {
+    "key": "harvesting",
+    "name": "קצירת מים",
+    "sources": [
+     {
+      "key": "namib-beetle",
+      "kingdom": "animal",
+      "name": "חיפושית הנמיב",
+      "strategy": "עיבוי ערפל על משטח מחוספס"
+     },
+     {
+      "key": "bromeliad",
+      "kingdom": "plant",
+      "name": "מכל הברומליה",
+      "strategy": "צורה שאוגרת במקום שורש"
+     },
+     {
+      "key": "dew-stone",
+      "kingdom": "mineral",
+      "name": "טל על האבן",
+      "strategy": "קירור לשמים אל מתחת לנקודת הטל"
+     }
+    ]
+   },
+   {
+    "key": "irrigation",
+    "name": "יעילות השקיה",
+    "sources": [
+     {
+      "key": "sandgrouse",
+      "kingdom": "animal",
+      "name": "הקטה",
+      "strategy": "הובלה ממוקדת אל נקודת הצורך"
+     },
+     {
+      "key": "sphagnum",
+      "kingdom": "plant",
+      "name": "טחב הכבול",
+      "strategy": "מצע שאוגר ומשחרר לאט"
+     },
+     {
+      "key": "capillary",
+      "kingdom": "mineral",
+      "name": "נימיות בקרקע",
+      "strategy": "הובלה בלי משאבה, לפי צורך"
+     }
+    ]
+   },
+   {
+    "key": "street-runoff",
+    "name": "ניהול נגר עילי ברחובות",
+    "sources": [
+     {
+      "key": "earthworm",
+      "kingdom": "animal",
+      "name": "תולעת האדמה",
+      "strategy": "פתיחת מעברים בקרקע אטומה"
+     },
+     {
+      "key": "mycorrhiza",
+      "kingdom": "plant",
+      "name": "רשת המיקוריזה",
+      "strategy": "נפח משותף במקום כיסים מבודדים"
+     },
+     {
+      "key": "rock-slope",
+      "kingdom": "mineral",
+      "name": "מדרון הסלע",
+      "strategy": "משטח אוטם שמזין כיס קולט"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "structure",
+  "name": "מבנה",
+  "subs": [
+   {
+    "key": "seismic",
+    "name": "עמידות ברעידות אדמה",
+    "sources": [
+     {
+      "key": "woodpecker",
+      "kingdom": "animal",
+      "name": "גולגולת הנקר",
+      "strategy": "פיזור אנרגיה לפני שהיא מגיעה למה שרגיש"
+     },
+     {
+      "key": "bamboo",
+      "kingdom": "plant",
+      "name": "גבעול הבמבוק",
+      "strategy": "גמישות עם מחיצות שעוצרות קריסה"
+     },
+     {
+      "key": "granular",
+      "kingdom": "mineral",
+      "name": "שכבת החצץ הרופפת",
+      "strategy": "החלקה מבוקרת שמגבילה כוח"
+     }
+    ]
+   },
+   {
+    "key": "lightweight",
+    "name": "חומרים קלים וחזקים",
+    "sources": [
+     {
+      "key": "trabecular",
+      "kingdom": "animal",
+      "name": "העצם הספוגית",
+      "strategy": "חומר רק במקום שיש בו מאמץ"
+     },
+     {
+      "key": "diatom",
+      "kingdom": "plant",
+      "name": "שריון הדיאטומה",
+      "strategy": "זכוכית מחוררת בהיררכיה"
+     },
+     {
+      "key": "pumice",
+      "kingdom": "mineral",
+      "name": "אבן הפומיס",
+      "strategy": "קצף מוצק — בועות כלואות בזכוכית"
+     }
+    ]
+   },
+   {
+    "key": "adaptive",
+    "name": "חזיתות אדפטיביות",
+    "sources": [
+     {
+      "key": "chameleon",
+      "kingdom": "animal",
+      "name": "עור הזיקית",
+      "strategy": "שינוי מרווח שמשנה צבע"
+     },
+     {
+      "key": "pine-cone",
+      "kingdom": "plant",
+      "name": "האצטרובל",
+      "strategy": "תנועה בלי חיים ובלי אנרגיה"
+     },
+     {
+      "key": "phase-crystal",
+      "kingdom": "mineral",
+      "name": "הגביש שמחליף מצב",
+      "strategy": "מתג בסף טמפרטורה"
+     }
+    ]
+   },
+   {
+    "key": "self-healing",
+    "name": "חומרים מתאחים עצמאית",
+    "sources": [
+     {
+      "key": "bone-healing",
+      "kingdom": "animal",
+      "name": "ריפוי העצם",
+      "strategy": "בנייה מחדש בתוך השבר"
+     },
+     {
+      "key": "latex",
+      "kingdom": "plant",
+      "name": "לטקס עץ הגומי",
+      "strategy": "סתימה מיידית של פצע"
+     },
+     {
+      "key": "calcite-vein",
+      "kingdom": "mineral",
+      "name": "גיד הקלציט",
+      "strategy": "שיקוע איטי מתוך תמיסה"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "energy",
+  "name": "אנרגיה",
+  "subs": [
+   {
+    "key": "solar",
+    "name": "קצירת אנרגיה סולארית",
+    "sources": [
+     {
+      "key": "morpho",
+      "kingdom": "animal",
+      "name": "פרפר המורפו",
+      "strategy": "ניהול אור בגיאומטריה, לא בפיגמנט"
+     },
+     {
+      "key": "sunflower",
+      "kingdom": "plant",
+      "name": "החמנייה",
+      "strategy": "מעקב אחר מקור האנרגיה"
+     },
+     {
+      "key": "light-trap",
+      "kingdom": "mineral",
+      "name": "מלכודת האור",
+      "strategy": "גיאומטריה שלא נותנת לאור לצאת"
+     }
+    ]
+   },
+   {
+    "key": "kinetic",
+    "name": "לכידת אנרגיה קינטית",
+    "sources": [
+     {
+      "key": "jellyfish",
+      "kingdom": "animal",
+      "name": "המדוזה",
+      "strategy": "מחזור של דחיפה והשבה"
+     },
+     {
+      "key": "seed-pod",
+      "kingdom": "plant",
+      "name": "תרמיל הנפץ",
+      "strategy": "אגירה איטית, שחרור פתאומי"
+     },
+     {
+      "key": "quartz",
+      "kingdom": "mineral",
+      "name": "הגביש הפייזואלקטרי",
+      "strategy": "לחיצה שמייצרת מתח"
+     }
+    ]
+   },
+   {
+    "key": "storage",
+    "name": "אגירת אנרגיה",
+    "sources": [
+     {
+      "key": "adipose",
+      "kingdom": "animal",
+      "name": "רקמת השומן",
+      "strategy": "צפיפות אנרגיה גבוהה לטווח ארוך"
+     },
+     {
+      "key": "tuber",
+      "kingdom": "plant",
+      "name": "הפקעת",
+      "strategy": "אגירה עונתית מתחת לאדמה"
+     },
+     {
+      "key": "salt-flat",
+      "kingdom": "mineral",
+      "name": "מדבר המלח",
+      "strategy": "אגירת חום בחומר מותך"
+     }
+    ]
+   },
+   {
+    "key": "urban-wind",
+    "name": "אנרגיית רוח עירונית",
+    "sources": [
+     {
+      "key": "hummingbird",
+      "kingdom": "animal",
+      "name": "כנף הצופית",
+      "strategy": "תנועה מתנדנדת במקום סיבוב"
+     },
+     {
+      "key": "samara",
+      "kingdom": "plant",
+      "name": "זרע האדר",
+      "strategy": "סחרור עצמי שמאט נפילה"
+     },
+     {
+      "key": "venturi",
+      "kingdom": "mineral",
+      "name": "רוח הקניון",
+      "strategy": "היצרות שמאיצה את הזרימה"
+     }
+    ]
+   },
+   {
+    "key": "envelope",
+    "name": "בידוד תרמי ואקוסטי",
+    "sources": [
+     {
+      "key": "polar-bear",
+      "kingdom": "animal",
+      "name": "פרוות דוב הקוטב",
+      "strategy": "אוויר כלוא בשערות חלולות"
+     },
+     {
+      "key": "tillandsia",
+      "kingdom": "plant",
+      "name": "צמח האוויר",
+      "strategy": "שכבה חדירה שמתווכת בין פנים לחוץ"
+     },
+     {
+      "key": "ice-cave",
+      "kingdom": "mineral",
+      "name": "מערת הקרח",
+      "strategy": "לכידת קור בגיאומטריה"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "wellbeing",
+  "name": "רווחה",
+  "subs": [
+   {
+    "key": "air-filter",
+    "name": "סינון זיהום אוויר",
+    "sources": [
+     {
+      "key": "nose",
+      "kingdom": "animal",
+      "name": "מעבר האף",
+      "strategy": "מסלול מפותל שמפיל חלקיקים"
+     },
+     {
+      "key": "bark",
+      "kingdom": "plant",
+      "name": "קליפת העץ",
+      "strategy": "משטח מחוספס שמחזיק אבק"
+     },
+     {
+      "key": "tio2",
+      "kingdom": "mineral",
+      "name": "טיטניום דיאוקסיד",
+      "strategy": "אור שמפרק מזהם על פני השטח"
+     }
+    ]
+   },
+   {
+    "key": "carbon",
+    "name": "לכידת פחמן",
+    "sources": [
+     {
+      "key": "coral",
+      "kingdom": "animal",
+      "name": "האלמוג",
+      "strategy": "בנייה מפחמן שמומס במים"
+     },
+     {
+      "key": "microalgae",
+      "kingdom": "plant",
+      "name": "מיקרו־אצות",
+      "strategy": "פוטוסינתזה בנפח במקום בשטח"
+     },
+     {
+      "key": "basalt",
+      "kingdom": "mineral",
+      "name": "בליית הבזלת",
+      "strategy": "סלע שמגיב עם פחמן והופך לאבן"
+     }
+    ]
+   },
+   {
+    "key": "indoor-air",
+    "name": "איכות אוויר פנימית",
+    "sources": [
+     {
+      "key": "alveoli",
+      "kingdom": "animal",
+      "name": "נאדיות הריאה",
+      "strategy": "שטח מגע עצום בנפח קטן"
+     },
+     {
+      "key": "pothos",
+      "kingdom": "plant",
+      "name": "הפוטוס",
+      "strategy": "פירוק מזהמים בשורש, לא בעלה"
+     },
+     {
+      "key": "salt",
+      "kingdom": "mineral",
+      "name": "גביש המלח",
+      "strategy": "חומר שמושך לחות מהאוויר"
+     }
+    ]
+   },
+   {
+    "key": "noise",
+    "name": "זיהום רעש",
+    "sources": [
+     {
+      "key": "owl",
+      "kingdom": "animal",
+      "name": "כנף הינשוף",
+      "strategy": "פירוק המערבולת שמייצרת רעש"
+     },
+     {
+      "key": "moss",
+      "kingdom": "plant",
+      "name": "מצע הטחב",
+      "strategy": "מצע נקבובי שהופך קול לחום"
+     },
+     {
+      "key": "rock-canyon",
+      "kingdom": "mineral",
+      "name": "הקניון הסלעי",
+      "strategy": "פיזור החזרות במקום החזרה אחת"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "safety",
+  "name": "בטיחות",
+  "subs": [
+   {
+    "key": "coast",
+    "name": "הגנה על קווי חוף",
+    "sources": [
+     {
+      "key": "oyster-reef",
+      "kingdom": "animal",
+      "name": "שונית הצדפות",
+      "strategy": "מכשול חי שגדל עם מפלס הים"
+     },
+     {
+      "key": "mangrove-coast",
+      "kingdom": "plant",
+      "name": "יער המנגרובים",
+      "strategy": "סבך נקבובי שבולע אנרגיית גלים"
+     },
+     {
+      "key": "dune",
+      "kingdom": "mineral",
+      "name": "דיונת החול",
+      "strategy": "מאגר שנסוג ומתמלא מחדש"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "mobility",
+  "name": "ניידות",
+  "subs": [
+   {
+    "key": "traffic-flow",
+    "name": "זרימת תנועה במטרופולין צפוף",
+    "sources": [
+     {
+      "key": "slime-mould",
+      "kingdom": "animal",
+      "name": "עובש הריר",
+      "strategy": "חיזוק מה שזורם, ביטול מה שלא"
+     },
+     {
+      "key": "phloem",
+      "kingdom": "plant",
+      "name": "הפלואם",
+      "strategy": "זרימה שנקבעת מהפרש בין מקור ליעד"
+     },
+     {
+      "key": "meander",
+      "kingdom": "mineral",
+      "name": "הנהר המתפתל",
+      "strategy": "גיאומטריה שמווסתת מהירות"
+     }
+    ]
+   }
+  ]
+ }
+]
