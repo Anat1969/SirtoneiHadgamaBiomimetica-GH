@@ -442,7 +442,108 @@ function glazing() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving, damper, glazing };
+function intake() {
+  const path = "M60 265H200V190H330V340H460V190H590V265H760";
+  const stuck = [[222,265,6],[200,168,6],[352,190,5],[330,362,5],[482,340,4],[460,168,4],[612,190,3],[590,287,3]];
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF3FA"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: חתך סכמטי במעבר האף -->
+  <g class="pic pic-nature">
+    <rect x="90" y="130" width="620" height="270" fill="#E8D5C4" stroke="#111" stroke-width="2.5"/>
+    <path d="${path}" fill="none" stroke="#fff" stroke-width="46" stroke-linejoin="round"/>
+    <path class="flow" d="${path}"/>
+    ${stuck.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#333"/>`).join("")}
+    ${t(20, 110, "אוויר עם חלקיקים נכנס")}
+    ${t(500, 110, "נקי, חם ולח אל הריאות")}
+    ${t(200, 440, "בכל פנייה החלקיק הכבד ממשיך ישר ונתקע")}
+    ${t(200, 475, "הגדולים נופלים ראשונים", "dim")}
+  </g>
+
+  <!-- היישום: פיר קליטה לצד הבניין -->
+  <g class="pic pic-build">
+    <rect y="460" width="800" height="60" fill="url(#soil)"/>
+    <path d="M0 460H800" stroke="#111" stroke-width="2.5"/>
+    <rect x="340" y="130" width="440" height="330" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <path d="M340 240H780M340 350H780" stroke="#111" stroke-width="2"/>
+    <rect x="220" y="60" width="120" height="400" fill="#F4F4F1" stroke="#111" stroke-width="2.5"/>
+    <path d="M220 82V118" stroke="#F4F4F1" stroke-width="6"/>
+    <path d="M340 382V418" stroke="#fff" stroke-width="6"/>
+    <path d="M220 145H295M340 230H265M220 310H295" stroke="#111" stroke-width="5"/>
+    <path class="flow" d="M110 100H318V190H242V270H318V400H600"/>
+    <circle cx="282" cy="139" r="5" fill="#333"/><circle cx="270" cy="139" r="4" fill="#333"/>
+    <circle cx="278" cy="224" r="4" fill="#333"/><circle cx="282" cy="304" r="3" fill="#333"/>
+    <rect x="40" y="432" width="90" height="20" fill="#777"/><circle cx="60" cy="455" r="7" fill="#111"/><circle cx="112" cy="455" r="7" fill="#111"/>
+    <g fill="#999">${[[30,410],[52,396],[80,404],[110,392],[140,412],[160,398]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>
+    ${t(20, 60, "קליטה מעל הזיהום", "dim")}
+    ${t(20, 500, "זיהום במפלס הרחוב", "dim")}
+    ${t(620, 440, "פנים הבניין", "dim")}
+
+    <!-- 2: החלקיקים הדקים עוברים -->
+    <g data-fail="2">
+      <g class="soot" fill="#C8321E">${[430, 480, 530, 580].map(x => `<circle cx="${x}" cy="392" r="2.5" style="fill:#C8321E"/>`).join("")}</g>
+      ${t(400, 190, "החלקיקים הדקים עוברים", "bad")}
+    </g>
+    <g data-part="2">
+      <rect x="352" y="372" width="12" height="56" fill="#1F7A4D"/>
+      ${t(400, 190, "מסנן עדין בסוף, אחרי שהגס נפל", "good")}
+    </g>
+
+    <!-- 3: התנגדות -->
+    <g data-fail="3">
+      ${t(400, 190, "כל פנייה בולמת: פחות אוויר", "bad")}
+    </g>
+    <g data-part="3">
+      <circle cx="400" cy="400" r="20" fill="#fff" stroke="#1F7A4D" stroke-width="4"/>
+      <path d="M386 386L414 414M414 386L386 414" stroke="#1F7A4D" stroke-width="4"/>
+      ${t(400, 190, "חתך רחב ומפוח שמותאם לעומס", "good")}
+    </g>
+
+    <!-- 4: האבק נערם -->
+    <g data-fail="4">
+      <path d="M240 143Q270 112 294 143ZM266 228Q296 200 336 228ZM240 308Q270 280 294 308Z" fill="#C8321E"/>
+      ${t(400, 190, "האבק נערם ונסחף שוב", "bad")}
+    </g>
+    <g data-part="4">
+      <path d="M214 124V146M346 209V231M214 289V311" stroke="#1F7A4D" stroke-width="8"/>
+      ${t(400, 190, "פתח ניקוי ומגירה בכל פנייה", "good")}
+    </g>
+
+    <!-- 5: משטח לח -->
+    <g data-fail="5">
+      <path d="M226 330q10 16 0 34q10 18 0 36q10 16 0 30" fill="none" stroke="#C8321E" stroke-width="7" stroke-linecap="round"/>
+      ${t(400, 190, "לח וחשוך: עובש וחיידקים", "bad")}
+    </g>
+    <g data-part="5">
+      <path d="M228 440V478H190" fill="none" stroke="#1F7A4D" stroke-width="5"/>
+      ${t(400, 190, "הרטבה לפני המסנן, עם ניקוז", "good")}
+    </g>
+
+    <!-- 6: הפליטה חוזרת -->
+    <g data-fail="6">
+      <rect x="430" y="92" width="22" height="38" fill="#C8321E"/>
+      <path class="smoke" d="M441 88Q330 20 130 92"/>
+      ${t(400, 190, "הפליטה של הבניין חוזרת פנימה", "bad")}
+    </g>
+    <g data-part="6">
+      <rect x="730" y="50" width="22" height="80" fill="#1F7A4D"/>
+      ${t(400, 190, "פליטה בצד הרחוק ומעל הקליטה", "good")}
+    </g>
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper, glazing, intake };
+
 
 
 
