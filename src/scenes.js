@@ -950,7 +950,91 @@ function swale() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network, mound, swale };
+
+function culm() {
+  const floors = [120, 200, 280, 360];
+  const stories = [[440, 360], [360, 280], [280, 200], [200, 120]];
+  const nodesY = [110, 170, 235, 305, 380];
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF1F5"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/></linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: הגבעול -->
+  <g class="pic pic-nature">
+    <rect y="460" width="800" height="60" fill="url(#soil)"/>
+    <path d="M0 460H800" stroke="#111" stroke-width="2.5"/>
+    <g class="wind"><path class="w fast" d="M20 90H250"/><path class="w fast" d="M20 150H230"/><path class="w slow" d="M20 330H200"/></g>
+    <g class="frame">
+      <rect x="296" y="50" width="28" height="410" fill="#D7E3C4" stroke="#111" stroke-width="2.5"/>
+      ${nodesY.map(y => `<path d="M290 ${y}H330" stroke="#111" stroke-width="5"/>`).join("")}
+      <path class="flow" d="M310 456V56"/>
+    </g>
+    <circle cx="590" cy="250" r="90" fill="#D7E3C4" stroke="#111" stroke-width="2.5"/>
+    <circle cx="590" cy="250" r="68" fill="#fff" stroke="#111" stroke-width="1.5"/>
+    <g fill="#5B7A3A">${Array.from({ length: 18 }, (_, i) => { const a = i * Math.PI / 9; return `<circle cx="${(590 + 82 * Math.cos(a)).toFixed(1)}" cy="${(250 + 82 * Math.sin(a)).toFixed(1)}" r="3.5"/>`; }).join("")}</g>
+    ${t(360, 110, "מחיצה בכל צומת")}
+    ${t(520, 130, "החתך: חלול")}
+    ${t(500, 380, "הסיבים צפופים בהיקף")}
+    ${t(60, 500, "מתכופף וחוזר", "dim")}
+  </g>
+
+  <!-- היישום: שלד אלכסוני -->
+  <g class="pic pic-build">
+    <rect y="440" width="800" height="80" fill="url(#soil)"/>
+    <path d="M0 440H800" stroke="#111" stroke-width="2.5"/>
+    <g class="quake"><path d="M120 472H680M140 462l-20 10 20 10M660 462l20 10-20 10" fill="none" stroke="#9AA3AE" stroke-width="3"/></g>
+
+    <g class="frame">
+      <path d="M280 440V120H520V440" fill="none" stroke="#111" stroke-width="5"/>
+      ${floors.slice(1).map(y => `<path d="M280 ${y}H520" stroke="#111" stroke-width="5"/>`).join("")}
+      ${stories.map(([b, a]) => `<path d="M280 ${b}L400 ${a}L520 ${b}" fill="none" stroke="#111" stroke-width="3.5"/>`).join("")}
+      <path class="flow" d="M400 124L280 200L400 280L280 360L400 440"/>
+      <path class="flow" d="M400 124L520 200L400 280L520 360L400 440"/>
+
+      <g data-fail="2"><path d="M280 440Q360 384 400 360" fill="none" stroke="#C8321E" stroke-width="6"/></g>
+      <g data-part="2">${stories.map(([b, a]) => `<path d="M340 ${(a + b) / 2}H460" stroke="#1F7A4D" stroke-width="5"/>`).join("")}</g>
+
+      <g data-fail="3">${[360, 280].map(y => `<path d="M388 ${y - 12}l24 24M388 ${y + 12}l24-24" stroke="#C8321E" stroke-width="5"/>`).join("")}</g>
+      <g data-part="3">${floors.map(y => `<circle cx="400" cy="${y}" r="9" fill="#1F7A4D"/>`).join("")}${[440, 360, 280, 200].map(y => `<circle cx="280" cy="${y}" r="7" fill="#1F7A4D"/><circle cx="520" cy="${y}" r="7" fill="#1F7A4D"/>`).join("")}</g>
+
+      <g data-fail="4">
+        <path d="M300 290l14 18-12 16 14 18-10 14" fill="none" stroke="#C8321E" stroke-width="4"/>
+        <path d="M500 210l-14 18 12 16-14 18 10 14" fill="none" stroke="#C8321E" stroke-width="4"/>
+      </g>
+      <g data-part="4"><path d="M270 440V120M530 440V120" stroke="#1F7A4D" stroke-width="4" stroke-dasharray="4 8"/></g>
+
+      <g data-fail="5"><path class="heat" d="M330 100q10-12 0-24M400 100q10-12 0-24M470 100q10-12 0-24"/></g>
+      <g data-part="5">${[[334, 166], [466, 166], [334, 246], [466, 246]].map(([x, y]) => `<rect x="${x - 16}" y="${y - 7}" width="32" height="14" fill="#1F7A4D"/><rect x="${x - 9}" y="${y - 3}" width="18" height="6" fill="#fff"/>`).join("")}</g>
+
+      <g data-fail="6">
+        <rect x="372" y="78" width="56" height="34" fill="#C8321E"/>
+        <path d="M400 112V150M388 138l12 14 12-14" fill="none" stroke="#C8321E" stroke-width="5"/>
+      </g>
+      <g data-part="6"><rect x="392" y="120" width="16" height="320" fill="#1F7A4D" opacity=".85"/></g>
+    </g>
+
+    <g data-fail="2">${t(20, 400, "האלכסון מתקפל באמצע", "bad")}</g>
+    <g data-part="2">${t(570, 400, "קשר באמצע כל אלכסון", "good")}</g>
+    <g data-fail="3">${t(20, 320, "הצומת נכשל ראשון", "bad")}</g>
+    <g data-part="3">${t(570, 320, "צומת יצוק וחזק", "good")}</g>
+    <g data-fail="4">${t(20, 250, "מחיצות וזיגוג נשברים", "bad")}</g>
+    <g data-part="4">${t(570, 250, "תפרי תנועה", "good")}</g>
+    <g data-fail="5">${t(570, 90, "התנודה גדלה", "bad")}</g>
+    <g data-part="5">${t(570, 170, "מעט בולמים למעלה", "good")}</g>
+    <g data-fail="6">${t(20, 100, "המשקל מוסיף להטיה", "bad")}</g>
+    <g data-part="6">${t(570, 130, "גרעין רציף", "good")}</g>
+
+    ${t(20, 500, "האדמה זזה", "dim")}
+    ${t(570, 500, "שלד אלכסוני מסועף", "dim")}
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network, mound, swale, culm };
 
 
 
