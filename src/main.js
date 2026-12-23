@@ -176,7 +176,7 @@ function renderFile() {
     <figure class="draw">
       ${SCENES[file.scene]()}
       <figcaption>
-        <span class="key air">זרימה</span><span class="key wind">רוח וגשם</span>
+        <span class="key air">זרימה</span><span class="key wind">סביבה</span>
         <span class="key bad">תקלה</span><span class="key good">חלק שנולד</span>
       </figcaption>
     </figure>
