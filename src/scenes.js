@@ -734,7 +734,119 @@ function network() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network };
+
+function mound() {
+  const slabs = [150, 246, 342];
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3FA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/></linearGradient>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#1F7A4D" stroke-width="1.4"/></pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: התל -->
+  <g class="pic pic-nature">
+    <rect x="0" y="420" width="800" height="100" fill="url(#soil)"/>
+    <path d="M0 420H800" stroke="#111" stroke-width="2.5"/>
+    <path d="M250 420Q330 300 400 80Q470 300 550 420Z" fill="#E4D9C8" stroke="#111" stroke-width="2.5"/>
+    <path d="M400 150V420" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+    <path d="M512 400Q452 300 414 150" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M288 400Q348 300 386 150" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="400" cy="436" rx="70" ry="20" fill="#C9B79C" stroke="#111" stroke-width="1.5"/>
+    <circle cx="650" cy="110" r="30" fill="#FFE45C" stroke="#111" stroke-width="1.5"/>
+    <path d="M620 130L500 300M612 116L470 220" stroke="#E0A800" stroke-width="2" stroke-dasharray="5 5"/>
+    <path class="flow" d="M512 400Q452 300 414 150Q400 120 400 170V410"/>
+    ${t(570, 250, "קליפה דקה: מתחממת מהר")}
+    ${t(60, 330, "ליבה עבה: מתחממת לאט")}
+    ${t(250, 480, "בלילה הכיוון מתהפך", "dim")}
+  </g>
+
+  <!-- היישום: בניין עם תקרות בטון חשופות -->
+  <g class="pic pic-build">
+    <rect x="0" y="440" width="800" height="80" fill="url(#soil)"/>
+    <path d="M0 440H800" stroke="#111" stroke-width="2.5"/>
+    <rect x="200" y="150" width="360" height="290" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    ${slabs.map(y => `<rect x="200" y="${y}" width="360" height="16" fill="#CFC9BD" stroke="#111" stroke-width="1.5"/>`).join("")}
+    <rect x="560" y="70" width="36" height="370" fill="#F1F1EF" stroke="#111" stroke-width="2"/>
+    <path d="M560 400v26M560 304v26M560 208v26" stroke="#F1F1EF" stroke-width="5"/>
+    <path d="M200 398v28" stroke="#fff" stroke-width="6"/>
+    <circle cx="700" cy="96" r="24" fill="#F4F1E4" stroke="#111" stroke-width="1.5"/>
+    <circle cx="710" cy="88" r="20" fill="#EEF3FA"/>
+
+    <g class="wind">
+      <path class="w slow" d="M20 300H180"/>
+      <path class="w slow" d="M20 372H170"/>
+    </g>
+    <path class="flow" d="M90 412H578V40"/>
+    ${[218, 314].map(y => `<path class="flow branch" d="M230 ${y}H578"/>`).join("")}
+
+    <!-- 2: לילה חם -->
+    <g data-fail="2">
+      <path class="heat" d="M60 250q8-10 0-20M90 250q8-10 0-20M120 250q8-10 0-20"/>
+      ${t(40, 210, "לילה חם ולח", "bad")}
+    </g>
+    <g data-part="2">
+      <circle cx="578" cy="120" r="13" fill="#fff" stroke="#1F7A4D" stroke-width="3"/>
+      <path d="M578 109v22M567 120h22" stroke="#1F7A4D" stroke-width="3"/>
+      <rect x="440" y="126" width="54" height="24" fill="#fff" stroke="#1F7A4D" stroke-width="3"/>
+      ${t(612, 125, "מפוח לילה", "good")}
+      ${t(380, 116, "קירור קטן לשיא", "good")}
+    </g>
+
+    <!-- 3: הבטון מכוסה -->
+    <g data-fail="3">
+      ${[184, 280, 376].map(y => `<path d="M204 ${y}H556" stroke="#C8321E" stroke-width="4" stroke-dasharray="14 6"/>`).join("")}
+      ${t(240, 404, "תקרה מונמכת מכסה את הבטון", "bad")}
+    </g>
+    <g data-part="3">
+      ${[166, 262, 358].map(y => `<path d="${[240, 290, 340, 390, 440, 490].map(x => `M${x} ${y}v16`).join("")}" stroke="#1F7A4D" stroke-width="4"/>`).join("")}
+      ${t(612, 270, "תקרה חשופה, בפלים", "good")}
+    </g>
+
+    <!-- 4: חלון פתוח בלילה -->
+    <g data-fail="4">
+      <path d="M200 290l-22 14v30l22 6" fill="none" stroke="#C8321E" stroke-width="3"/>
+      <g class="soot"><circle cx="130" cy="306" r="4"/><circle cx="150" cy="320" r="3"/><circle cx="166" cy="300" r="4"/><circle cx="144" cy="334" r="3"/></g>
+      ${t(40, 276, "חלון פתוח בלילה", "bad")}
+    </g>
+    <g data-part="4">
+      <rect x="192" y="394" width="16" height="36" fill="url(#mesh)" stroke="#1F7A4D" stroke-width="2"/>
+      ${t(60, 392, "פתח לילה מוגן", "good")}
+    </g>
+
+    <!-- 5: קר מדי בבוקר -->
+    <g data-fail="5">
+      ${[166, 262, 358].map(y => `<g fill="#2F6FDE">${[260, 330, 400, 470].map(x => `<circle cx="${x}" cy="${y + 8}" r="4"/>`).join("")}</g>`).join("")}
+      ${t(240, 308, "עיבוי, ובוקר קר מדי", "bad")}
+    </g>
+    <g data-part="5">
+      <path d="M562 200h32" stroke="#1F7A4D" stroke-width="5"/>
+      <circle cx="578" cy="200" r="4" fill="#1F7A4D"/>
+      <circle cx="520" cy="300" r="7" fill="#fff" stroke="#1F7A4D" stroke-width="3"/>
+      ${t(612, 205, "מדף וחיישן", "good")}
+    </g>
+
+    <!-- 6: יותר חום מהמתוכנן -->
+    <g data-fail="6">
+      <path class="heat" d="M280 230q8-10 0-20M330 230q8-10 0-20M380 230q8-10 0-20M280 326q8-10 0-20M330 326q8-10 0-20M380 326q8-10 0-20"/>
+      <path d="M80 130L200 220M70 150L200 300" stroke="#E0A800" stroke-width="3" stroke-dasharray="6 6"/>
+      ${t(420, 232, "הבטון מלא בחום", "bad")}
+    </g>
+    <g data-part="6">
+      <path d="M166 186H200M166 282H200M166 378H200" stroke="#1F7A4D" stroke-width="6"/>
+      ${t(40, 168, "הצללה חיצונית", "good")}
+    </g>
+
+    ${t(90, 468, "אוויר לילה נכנס", "dim")}
+    ${t(430, 468, "תקרות בטון חשופות", "dim")}
+    ${t(612, 468, "ארובה", "dim")}
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network, mound };
 
 
 
