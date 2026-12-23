@@ -1128,7 +1128,101 @@ function tracker() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network, mound, swale, culm, tracker };
+
+function groove() {
+  const notches = Array.from({ length: 19 }, (_, i) => 142 + i * 16);
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3FA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/></linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: חתך בקליפה -->
+  <g class="pic pic-nature">
+    <path d="M0 300H100V400H130V300H230V420H265V300H380V390H410V300H520V430H560V300H680V400H710V300H800V520H0Z" fill="#B9A58C" stroke="#111" stroke-width="2.5"/>
+    <path class="flow" d="M30 240H770"/>
+    ${[[115,392,5],[108,380,4],[247,412,5],[240,398,4],[254,402,3],[395,382,5],[540,422,5],[532,408,4],[548,412,3],[695,392,5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#333"/>`).join("")}
+    ${t(40, 200, "הרוח עוברת מעל")}
+    ${t(290, 350, "בתוך הסדק: אוויר דומם")}
+    ${t(580, 480, "האבק נשאר שנים")}
+    ${t(40, 480, "הגשם שוטף חלק אל הקרקע", "dim")}
+  </g>
+
+  <!-- היישום: עמוד מחורץ במעבר מקורה -->
+  <g class="pic pic-build">
+    <rect y="440" width="800" height="80" fill="url(#soil)"/>
+    <path d="M0 440H800" stroke="#111" stroke-width="2.5"/>
+    <rect x="200" y="120" width="600" height="14" fill="#111"/>
+    <rect x="300" y="134" width="50" height="306" fill="#E4E1DA" stroke="#111" stroke-width="2.5"/>
+    ${notches.map(y => `<path d="M300 ${y}h8M350 ${y}h-8" stroke="#111" stroke-width="2.5"/>`).join("")}
+    <rect x="30" y="412" width="90" height="20" fill="#777"/><circle cx="50" cy="435" r="7" fill="#111"/><circle cx="102" cy="435" r="7" fill="#111"/>
+    <g fill="#999">${[[140,400],[160,384],[186,392],[210,372],[236,380],[262,362]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>
+    <path class="flow" d="M130 400C200 350 250 330 290 330M360 330H770"/>
+    <circle cx="520" cy="296" r="14" fill="#333"/><path d="M520 310V390M520 390l-16 50M520 390l16 50M496 336h48" stroke="#333" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <g fill="#333">${[[304,318],[304,350],[346,334],[346,366]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>
+
+    <g data-fail="2">
+      <g fill="#C8321E">${[[390,322],[420,338],[450,324],[476,340],[560,326],[600,338],[640,324]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>
+      ${t(420, 80, "רוב האבק ממשיך הלאה", "bad")}
+    </g>
+    <g data-part="2">
+      <rect x="292" y="280" width="10" height="130" fill="#1F7A4D"/><rect x="348" y="280" width="10" height="130" fill="#1F7A4D"/>
+      <path d="M362 280H600M362 410H600" stroke="#1F7A4D" stroke-width="2.5" stroke-dasharray="8 6"/>
+      ${t(420, 80, "חספוס עמוק רק בגובה הנשימה", "good")}
+    </g>
+
+    <g data-fail="3">
+      <path d="M410 134V440M426 134V440M442 134V440" stroke="#C8321E" stroke-width="6"/>
+      <g fill="#C8321E" opacity=".7">${[[470,300],[490,340],[470,380],[560,300],[590,360],[620,320],[650,380],[680,340]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g>
+      ${t(420, 80, "המחיצה עוצרת את הרוח", "bad")}
+    </g>
+    <g data-part="3">
+      <path d="M390 200H720M700 188l20 12-20 12" fill="none" stroke="#1F7A4D" stroke-width="4"/>
+      ${t(420, 80, "המעבר נשאר פתוח לרוח", "good")}
+    </g>
+
+    <g data-fail="4">
+      <rect x="290" y="280" width="14" height="130" fill="#C8321E"/><rect x="346" y="280" width="14" height="130" fill="#C8321E"/>
+      <g fill="#C8321E">${[[274,300],[268,340],[278,380],[372,296],[380,344],[370,388]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>
+      ${t(420, 80, "חריץ מלא: האבק חוזר לאוויר", "bad")}
+    </g>
+    <g data-part="4">
+      <path d="M325 134V150M284 150H366M284 150V168M366 150V168" fill="none" stroke="#1F7A4D" stroke-width="5"/>
+      <path d="M284 174V272M366 174V272" stroke="#1F7A4D" stroke-width="3" stroke-dasharray="3 8"/>
+      ${t(420, 80, "שטיפה רטובה, בלוח זמנים", "good")}
+    </g>
+
+    <g data-fail="5">
+      <ellipse cx="350" cy="446" rx="120" ry="7" fill="#C8321E"/>
+      ${t(420, 80, "המים נושאים את המזהם למדרכה", "bad")}
+    </g>
+    <g data-part="5">
+      <rect x="262" y="440" width="126" height="10" fill="#1F7A4D"/>
+      <path d="M262 446H232" stroke="#1F7A4D" stroke-width="6"/>
+      <rect x="150" y="414" width="84" height="44" fill="#E9E2D2" stroke="#1F7A4D" stroke-width="4"/>
+      <path d="M176 414q-10-28 6-40M192 414q0-34 16-44M208 414q12-22 4-36" fill="none" stroke="#1F7A4D" stroke-width="4" stroke-linecap="round"/>
+      ${t(420, 80, "תעלה לרגלי העמוד, אל ערוגה", "good")}
+    </g>
+
+    <g data-fail="6">
+      <g fill="#C8321E">${[[166,440],[180,448],[196,438],[212,448],[222,436]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>
+      ${t(420, 80, "המזהמים מצטברים באדמה", "bad")}
+    </g>
+    <g data-part="6">
+      <rect x="152" y="416" width="80" height="10" fill="#1F7A4D"/>
+      ${t(420, 80, "שכבה עליונה מוחלפת ונבדקת", "good")}
+    </g>
+
+    ${t(20, 500, "הרחוב: מקור האבק", "dim")}
+    ${t(560, 500, "מעבר מקורה ופתוח", "dim")}
+    ${t(560, 250, "גובה הנשימה", "dim")}
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network, mound, swale, culm, tracker, groove };
 
 
 
