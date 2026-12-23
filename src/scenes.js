@@ -831,6 +831,8 @@ function mound() {
     <!-- 6: יותר חום מהמתוכנן -->
     <g data-fail="6">
       <path class="heat" d="M280 230q8-10 0-20M330 230q8-10 0-20M380 230q8-10 0-20M280 326q8-10 0-20M330 326q8-10 0-20M380 326q8-10 0-20"/>
+      <rect x="664" y="60" width="76" height="72" fill="#F2F5FB"/>
+      <circle cx="62" cy="116" r="24" fill="#FFE45C" stroke="#111" stroke-width="1.5"/>
       <path d="M80 130L200 220M70 150L200 300" stroke="#E0A800" stroke-width="3" stroke-dasharray="6 6"/>
       ${t(420, 232, "הבטון מלא בחום", "bad")}
     </g>
