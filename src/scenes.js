@@ -542,7 +542,108 @@ function intake() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving, damper, glazing, intake };
+function shore() {
+  const land = "M0 430L300 400V370H350V340H400V310H450V280H500V250H800V520H0Z";
+  const holes = [[340,380],[365,350],[395,385],[420,345],[450,380],[480,355],[505,395],[400,410],[330,405],[460,410]];
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF3FA"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: שונית צדפות בחתך -->
+  <g class="pic pic-nature">
+    <rect y="300" width="800" height="120" fill="#DCE9F5"/>
+    <rect y="420" width="800" height="100" fill="url(#soil)"/>
+    <path d="M0 420H800" stroke="#111" stroke-width="2.5"/>
+    <path d="M300 420Q320 330 380 318Q450 296 500 338Q540 378 550 420Z" fill="#BDB3A2" stroke="#111" stroke-width="2.5"/>
+    ${holes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#DCE9F5" stroke="#111" stroke-width="1"/>`).join("")}
+    ${[[385,312],[415,304],[445,306],[472,318]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="#fff" stroke="#111" stroke-width="1.5"/>`).join("")}
+    <path class="flow" d="M20 292q35-24 70 0t70 0t70 0t70 0"/>
+    <path class="flow branch" d="M560 298q30-5 60 0t60 0t60 0t60 0"/>
+    ${t(20, 240, "גל נכנס")}
+    ${t(290, 270, "מתפזר בין אינספור פתחים")}
+    ${t(620, 270, "מים שקטים")}
+    ${t(250, 465, "צעירות מתיישבות למעלה")}
+    ${t(250, 495, "השונית גדלה, ומתקנת את עצמה", "dim")}
+  </g>
+
+  <!-- היישום: קצה ים מדורג -->
+  <g class="pic pic-build">
+    <path d="M0 330H400V340H350V370H300V400L0 430Z" fill="#DCE9F5"/>
+    <path d="M180 412L300 374V400Z" fill="#E6D3A3"/>
+    <path d="${land}" fill="url(#soil)" stroke="#111" stroke-width="2.5"/>
+    <g fill="#111">${[[300,378],[300,390],[350,348],[350,360],[400,318],[400,330]].map(([x, y]) => `<rect x="${x - 5}" y="${y}" width="5" height="5"/>`).join("")}</g>
+    <rect x="620" y="110" width="160" height="140" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <path d="M620 180H780M700 110V250" stroke="#111" stroke-width="1.5"/>
+    <path class="flow" d="M20 322q30-16 60 0t60 0t60 0t60 0t60 0t60 0"/>
+    ${t(640, 95, "העיר", "dim")}
+    ${t(20, 500, "קצה מדורג ומחוספס במקום קיר אנכי", "dim")}
+
+    <!-- 2: החול נעלם -->
+    <g data-fail="2">
+      <path d="M0 312H450" stroke="#C8321E" stroke-width="3" stroke-dasharray="8 6"/>
+      <path d="M215 372l60 36M275 372l-60 36" stroke="#C8321E" stroke-width="4"/>
+      ${t(20, 180, "המפלס עולה, הקצה לא זז: החול נעלם", "bad")}
+    </g>
+    <g data-part="2">
+      <rect x="500" y="242" width="120" height="8" fill="#1F7A4D"/>
+      ${t(20, 180, "רצועת נסיגה פנויה מאחורי הקצה", "good")}
+    </g>
+
+    <!-- 3: תנאים מקומיים -->
+    <g data-fail="3">
+      <path d="M296 372V398M346 342V368M396 312V338" stroke="#C8321E" stroke-width="5"/>
+      ${t(20, 180, "המינים כאן אחרים: שום דבר לא נאחז", "bad")}
+    </g>
+    <g data-part="3">
+      ${[[290,376],[340,346],[390,316]].map(([x, y]) => `<rect x="${x}" y="${y}" width="10" height="18" fill="#1F7A4D"/>`).join("")}
+      ${t(20, 180, "לוחות ניסוי במצעים שונים, לפני הבנייה", "good")}
+    </g>
+
+    <!-- 4: סערה מוקדמת -->
+    <g data-fail="4">
+      <path class="runoff" d="M240 310Q400 170 580 240"/>
+      ${t(20, 180, "סערה לפני שהקצה התבגר", "bad")}
+    </g>
+    <g data-part="4">
+      <rect x="500" y="222" width="12" height="28" fill="#1F7A4D"/>
+      ${t(20, 180, "מחושב לסערה גם בלי החיים", "good")}
+    </g>
+
+    <!-- 5: מחליקים -->
+    <g data-fail="5">
+      <circle cx="425" cy="276" r="9" fill="#555"/><path d="M425 285v20M412 292h26" stroke="#555" stroke-width="5"/>
+      <path d="M405 262l40 44M445 262l-40 44" stroke="#C8321E" stroke-width="3"/>
+      ${t(20, 180, "מדרגה מכוסה אצות: אנשים מחליקים", "bad")}
+    </g>
+    <g data-part="5">
+      <path d="M452 280V258H500" fill="none" stroke="#1F7A4D" stroke-width="4"/>
+      ${t(20, 180, "למעלה יבש לאנשים, למטה מחוספס לים", "good")}
+    </g>
+
+    <!-- 6: זיהום -->
+    <g data-fail="6">
+      <rect x="400" y="318" width="40" height="9" fill="#C8321E"/>
+      <g class="soot">${[330, 350, 370].map(x => `<circle cx="${x}" cy="336" r="4" style="fill:#7A4A1E"/>`).join("")}</g>
+      ${t(20, 180, "ניקוז העיר נשפך כאן: הכיסוי החי מת", "bad")}
+    </g>
+    <g data-part="6">
+      <path d="M560 256V470H60" fill="none" stroke="#1F7A4D" stroke-width="4" stroke-dasharray="10 6"/>
+      ${t(20, 180, "הניקוז מורחק ומטופל, ומעקב שנתי", "good")}
+    </g>
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper, glazing, intake, shore };
+
 
 
 
