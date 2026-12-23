@@ -1034,7 +1034,101 @@ function culm() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network, mound, swale, culm };
+
+function tracker() {
+  const units = [220, 400, 580];
+  const panel = (x, rot, c = "#111", extra = "") => `<rect x="${x - 55}" y="314" width="110" height="12" fill="${c === "#111" ? "#2B3440" : "none"}" stroke="${c}" stroke-width="2.5" ${extra} transform="rotate(${rot} ${x} 320)"/>`;
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF1F5"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/></linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: חמנייה צעירה -->
+  <g class="pic pic-nature">
+    <rect y="440" width="800" height="80" fill="url(#soil)"/>
+    <path d="M0 440H800" stroke="#111" stroke-width="2.5"/>
+    <circle cx="110" cy="110" r="30" fill="#FFE45C" stroke="#111" stroke-width="1.5"/>
+    <path class="ray vis" d="M140 128L330 214"/>
+    <path d="M430 440C430 340 420 280 372 236" fill="none" stroke="#5B7A3A" stroke-width="12" stroke-linecap="round"/>
+    <path d="M437 440C437 340 428 276 380 230" fill="none" stroke="#1F7A4D" stroke-width="4" stroke-dasharray="3 7"/>
+    <path d="M428 360q-50-30-80-4q40 26 80 4M434 330q50-34 84-10q-40 30-84 10" fill="#8FB26A" stroke="#111" stroke-width="1.5"/>
+    <g transform="rotate(-62 352 222)">
+      <ellipse cx="352" cy="222" rx="52" ry="16" fill="#FFD23F" stroke="#111" stroke-width="2"/>
+      <ellipse cx="352" cy="222" rx="30" ry="8" fill="#6B4A2B"/>
+    </g>
+    ${t(470, 250, "הצד המוצל מתארך יותר")}
+    ${t(170, 290, "הראש פונה לשמש")}
+    ${t(470, 400, "שעון פנימי שומר על הקצב", "dim")}
+    ${t(20, 500, "בבגרות המעקב נפסק", "dim")}
+  </g>
+
+  <!-- היישום: גג עם מערך עוקב -->
+  <g class="pic pic-build">
+    <rect x="60" y="380" width="680" height="140" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <path d="M60 380V356M740 380V356" stroke="#111" stroke-width="5"/>
+    <path d="M52 380H748" stroke="#111" stroke-width="6"/>
+    <circle cx="50" cy="240" r="26" fill="#FFE45C" stroke="#111" stroke-width="1.5"/>
+    ${units.map(x => `<path class="ray vis" d="M78 250L${x - 16} ${312 - (x - 220) * 0.02}"/>`).join("")}
+    ${units.map(x => `<path d="M${x} 380V320" stroke="#111" stroke-width="5"/>${panel(x, -64)}<circle cx="${x}" cy="320" r="6" fill="#fff" stroke="#111" stroke-width="2.5"/>`).join("")}
+
+    <g data-fail="2">
+      ${units.slice(1).map(x => `<path d="M${x - 24} 369L${x - 4} 329" stroke="#C8321E" stroke-width="12" stroke-linecap="round"/><path d="M${x - 156} 271L${x - 24} 329" stroke="#C8321E" stroke-width="2.5" stroke-dasharray="7 6"/>`).join("")}
+      ${t(440, 70, "הצל נופל על היחידה שמאחור", "bad")}
+    </g>
+    <g data-part="2">
+      ${units.map(x => `<path d="M${x - 46} 352L${x + 46} 288" stroke="#1F7A4D" stroke-width="3" stroke-dasharray="8 6"/>`).join("")}
+      ${t(80, 420, "חזרה לאחור בשמש נמוכה", "good")}
+    </g>
+
+    <g data-fail="3">
+      ${[310, 490].map(x => `<path d="M${x - 50} 394H${x + 50}M${x - 50} 386v16M${x + 50} 386v16" stroke="#C8321E" stroke-width="3"/>`).join("")}
+      ${t(440, 70, "חצי גג נשאר ריק", "bad")}
+    </g>
+    <g data-part="3">
+      ${[130, 310, 490, 670].map(x => `<path d="M${x} 380V358" stroke="#1F7A4D" stroke-width="4"/><rect x="${x - 34}" y="352" width="68" height="8" fill="#1F7A4D" transform="rotate(-24 ${x} 356)"/>`).join("")}
+      ${t(430, 420, "ציר נמוך, שורות צפופות", "good")}
+    </g>
+
+    <g data-fail="4">
+      <g fill="#C9CED6" stroke="#8C95A1" stroke-width="1.5"><ellipse cx="58" cy="236" rx="56" ry="26"/><ellipse cx="110" cy="222" rx="44" ry="22"/><ellipse cx="330" cy="130" rx="70" ry="24"/></g>
+      <path d="M176 262q44-30 88 0M176 262l4-14M176 262l14 2M264 262l-4-14M264 262l-14 2" fill="none" stroke="#C8321E" stroke-width="3.5"/>
+      ${t(440, 70, "אין נקודה בהירה: היחידה נודדת", "bad")}
+    </g>
+    <g data-part="4">
+      <rect x="676" y="340" width="44" height="40" fill="#1F7A4D"/><circle cx="698" cy="360" r="12" fill="#fff"/><path d="M698 360v-8M698 360h6" stroke="#1F7A4D" stroke-width="2.5"/>
+      ${t(80, 455, "בקר לפי שעון ומיקום", "good")}
+    </g>
+
+    <g data-fail="5">
+      <path d="M90 290H170M90 316H170M150 280l20 10-20 10M150 306l20 10-20 10" fill="none" stroke="#C8321E" stroke-width="4"/>
+      <path d="M220 380l-10 12h20z" fill="#C8321E"/>
+      ${t(440, 70, "הרוח דוחפת את הפאנל הנטוי", "bad")}
+    </g>
+    <g data-part="5">
+      <path d="M92 380V336" stroke="#1F7A4D" stroke-width="4"/><circle cx="92" cy="330" r="7" fill="#1F7A4D"/><path d="M80 330H104" stroke="#1F7A4D" stroke-width="3"/>
+      ${units.map(x => `<path d="M${x - 55} 308H${x + 55}" stroke="#1F7A4D" stroke-width="3" stroke-dasharray="2 6"/>`).join("")}
+      ${t(430, 455, "מד רוח: היחידות נשכבות", "good")}
+    </g>
+
+    <g data-fail="6">
+      <path d="M564 304l32 32M596 304l-32 32" stroke="#C8321E" stroke-width="5"/>
+      ${t(440, 70, "יחידה תקועה בזווית של בוקר", "bad")}
+    </g>
+    <g data-part="6">
+      ${units.map(x => `<rect x="${x - 9}" y="330" width="18" height="12" fill="#1F7A4D"/>`).join("")}
+      ${t(80, 490, "נעילה בזווית הפשרה", "good")}
+    </g>
+
+    ${t(20, 60, "שמש נמוכה, בבוקר", "dim")}
+    ${t(430, 500, "חתך בגג של בניין בעיר", "dim")}
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network, mound, swale, culm, tracker };
 
 
 
