@@ -8,6 +8,7 @@
   --bad: #C8321E;
   --good: #1F7A4D;
   --mark: #FFE45C;
+  --nav: #6E1423;
   --nav-h: 56px;
   --shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.07);
   --lift: 0 2px 4px rgba(0,0,0,.1), 0 12px 28px rgba(0,0,0,.12);
@@ -34,7 +35,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--air); outline-o
 .files a { display: flex; align-items: baseline; gap: 8px; padding: 6px 12px; color: inherit; text-decoration: none; font-size: 14px;
   background: var(--mist); white-space: nowrap; transition: transform .15s, box-shadow .15s; }
 .files a:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
-.files a.current { background: var(--ink); color: var(--paper); }
+.files a.current { background: var(--nav); color: var(--paper); }
 .files a.current .mono { color: #bbb; }
 
 main { min-height: calc(100dvh - var(--nav-h)); display: grid; grid-template-columns: minmax(0, 1fr);
@@ -162,7 +163,7 @@ mark { background: linear-gradient(transparent 55%, var(--mark) 55%); padding: 0
 .subrow { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; padding: 3px 0; }
 .subrow > span:first-child { font-size: 13px; color: var(--dim); align-self: center; }
 .cell { font-size: 13px; padding: 5px 8px; background: var(--mist); color: #8A8A85; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-a.cell.ready { background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
+a.cell.ready { background: var(--nav); color: var(--paper); text-decoration: none; font-weight: 500; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
 a.cell.ready:hover { transform: translateY(-2px); box-shadow: var(--lift); }
 a.cell.ready:active { transform: translateY(1px); }
 .cell.next { background: linear-gradient(transparent 55%, var(--mark) 55%); color: var(--ink); }
@@ -170,7 +171,7 @@ a.cell.ready:active { transform: translateY(1px); }
 .maplegend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--dim); align-items: center; }
 .maplegend .cell { display: inline-block; }
 .crumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 13px; color: var(--dim); margin-bottom: 4px; }
-.crumb a { color: var(--ink); text-decoration: none; padding: 2px 8px; background: var(--mist); transition: transform .15s, box-shadow .15s; }
+.crumb a { color: var(--nav); text-decoration: none; padding: 2px 8px; background: var(--mist); transition: transform .15s, box-shadow .15s; }
 .crumb a:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 @media (max-width: 860px) {
   .map { columns: 1; }
@@ -181,7 +182,7 @@ a.cell.ready:active { transform: translateY(1px); }
 }
 
 /* הדמיה במקום: לפני ואחרי, מי מחזיק מה, ודף החלטה */
-.tolink { display: inline-block; margin-top: 8px; padding: 8px 14px; background: var(--ink); color: var(--paper); text-decoration: none; font-size: 14px; font-weight: 500;
+.tolink { display: inline-block; margin-top: 8px; padding: 8px 14px; background: var(--nav); color: var(--paper); text-decoration: none; font-size: 14px; font-weight: 500;
   box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
 .tolink:hover { transform: translateY(-2px); box-shadow: var(--lift); }
 .tolink:active { transform: translateY(1px); }
@@ -233,7 +234,7 @@ a.cell.ready:active { transform: translateY(1px); }
 .tr { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; }
 .tr > * { padding: 6px 10px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tr.th { font-family: var(--mono); font-size: 11px; color: var(--dim); }
-.tr .yes { background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
+.tr .yes { background: var(--nav); color: var(--paper); text-decoration: none; font-weight: 500; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
 .tr .yes:hover { transform: translateY(-2px); box-shadow: var(--lift); }
 .tr .yes:active { transform: translateY(1px); }
 .tr .no { background: var(--mist); color: #8A8A85; }
@@ -253,3 +254,26 @@ a.cell.ready.placed { box-shadow: inset 0 -4px 0 var(--good), var(--shadow); }
   .tr > * { padding: 6px 6px; }
 }
 @media print { .modes { display: none !important; } }
+
+/* ניווט בבורדו: מכל דף של נושא לכל ההמחשות שלו */
+.files a.current .mono { color: #E5C7CD; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tabs a { padding: 8px 16px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--nav); background: var(--paper);
+  box-shadow: inset 0 -3px 0 var(--nav), var(--shadow); transition: transform .15s, box-shadow .15s, background .15s; }
+.tabs a:hover { transform: translateY(-2px); box-shadow: inset 0 -3px 0 var(--nav), var(--lift); }
+.tabs a:active { transform: translateY(1px); }
+.tabs a.current { background: var(--nav); color: #fff; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.pane { display: grid; gap: 6px; min-width: 0; scroll-margin-top: calc(var(--nav-h) + 8px); }
+.pair .compare { width: 100%; min-width: 0; margin: 0; }
+.pair > .pane:only-child .compare { width: min(100%, calc((100dvh - var(--nav-h) - 250px) * 800 / 450)); min-width: min(100%, 560px); margin-inline: auto; }
+#sec-sheet { scroll-margin-top: calc(var(--nav-h) + 8px); }
+.mech { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); gap: 24px; align-items: center; padding: 16px; background: var(--mist); }
+.mech .mini { display: block; background: var(--paper); box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; order: 2; }
+.mech .mini:hover { transform: translateY(-2px); box-shadow: var(--lift); }
+.mech .mini svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.mech .mini .lbl { opacity: 0; }
+.mech h2 { font-weight: 300; font-size: 24px; line-height: 1.2; }
+.mech p { color: var(--dim); font-size: 14px; }
+@media (max-width: 860px) { .mech { grid-template-columns: minmax(0, 1fr); } .tabs a { padding: 8px 12px; font-size: 13px; } }
+@media print { .tabs, .mech { display: none !important; } .pair { grid-template-columns: 1fr 1fr; } }

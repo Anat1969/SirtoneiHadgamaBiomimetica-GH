@@ -32,6 +32,7 @@ function nextInLine() {
 
 let file = null;
 let step = 0;
+let anchor = "";
 let view = "steps";
 let phase = "fix";
 let failTimer = null;
@@ -40,9 +41,32 @@ let playTimer = null;
 function readHash() {
   const [k, s] = decodeURIComponent(location.hash.slice(1)).split("/");
   file = fileOf(k) || null;
-  view = file && s === "place" && PLACES[file.key] ? "place" : "steps";
+  anchor = ["place", "photo", "schema", "sheet"].includes(s) ? s : "";
+  view = file && anchor && PLACES[file.key] ? "place" : "steps";
+  if (anchor === "place" || (anchor === "photo" && !PLACES[file?.key]?.photo)) anchor = PLACES[file?.key]?.photo ? "photo" : "schema";
   const n = parseInt(s, 10);
   step = file && Number.isFinite(n) ? Math.min(Math.max(n, 0), file.steps.length - 1) : 0;
+}
+
+/* ניווט בתוך נושא: מכל דף לכל המחשה שלו */
+function tabs(active) {
+  const p = PLACES[file.key];
+  if (!p) return "";
+  const items = [["mech", `#${file.key}/0`, "המנגנון"], p.photo && ["photo", `#${file.key}/photo`, "התמונה"],
+    ["schema", `#${file.key}/schema`, "החתך"], ["sheet", `#${file.key}/sheet`, "דף ההחלטה"]].filter(Boolean);
+  return `<nav class="tabs" aria-label="ההמחשות של הנושא">${items.map(([k, h, l]) =>
+    `<a href="${h}" data-tab="${k}" class="${k === active ? "current" : ""}" ${k === active ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
+}
+
+function focusAnchor() {
+  stage.querySelectorAll(".tabs a").forEach(a => {
+    const on = a.dataset.tab === anchor;
+    a.classList.toggle("current", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const el = stage.querySelector(`#sec-${anchor}`);
+  const first = stage.querySelector(".pair > :first-child");
+  if (!el || el === first) scrollTo(0, 0); else el.scrollIntoView();
 }
 
 function go(n) {
@@ -134,7 +158,7 @@ function renderMap() {
         .map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join("")}
     </div>
     <div class="table">
-      <div class="tr th"><span>אתגר</span><span>מקור</span><span>מנגנון</span><span>הדמיה במקום</span><span>תמונה</span></div>
+      <div class="tr th"><span>אתגר</span><span>מקור</span><span>מנגנון</span><span>חתך</span><span>תמונה</span></div>
       ${CATALOG.map(t => {
         const open = FILES.filter(f => sourceOf(f.key).topic === t);
         if (!open.length) return `<div class="tr"><span>${t.name}</span><span class="no">אין תיק פתוח</span><span class="no">חסר</span><span class="no">חסר</span><span class="no">חסר</span></div>`;
@@ -142,8 +166,8 @@ function renderMap() {
           const pl = PLACES[f.key];
           return `<div class="tr"><span>${t.name}</span><span>${sourceOf(f.key).name}</span>
             <a class="yes" href="#${f.key}/0">יש</a>
-            ${pl ? `<a class="yes" href="#${f.key}/place">יש</a>` : `<span class="no">חסר</span>`}
-            ${pl?.photo ? `<a class="yes" href="#${f.key}/place">יש</a>` : `<span class="no">חסר</span>`}</div>`;
+            ${pl ? `<a class="yes" href="#${f.key}/schema">יש</a>` : `<span class="no">חסר</span>`}
+            ${pl?.photo ? `<a class="yes" href="#${f.key}/photo">יש</a>` : `<span class="no">חסר</span>`}</div>`;
         }).join("");
       }).join("")}
     </div>
@@ -171,8 +195,8 @@ function renderMap() {
     </div>`).join("")}
   </section>
   <section class="maplegend">
-    <span><span class="cell ready" style="background:var(--ink);color:#fff">תיק פתוח</span></span>
-    <span><span class="cell ready placed" style="background:var(--ink);color:#fff">תיק עם הדמיה במקום</span></span>
+    <span><span class="cell ready" style="background:var(--nav);color:#fff">תיק פתוח</span></span>
+    <span><span class="cell ready placed" style="background:var(--nav);color:#fff">תיק עם הדמיה במקום</span></span>
     <span><span class="cell next">הבא בתור</span></span>
     <span><span class="cell">עוד לא נפתח</span></span>
     <a class="cell ready" href="${BIOMATIC}" target="_blank" rel="noopener">אל מהטבע אל הבניין</a>
@@ -189,7 +213,7 @@ function renderFile() {
     </div>
     <h1>${file.insight}</h1>
     <p>${file.lead}</p>
-    ${PLACES[file.key] ? `<a class="tolink" href="#${file.key}/place">ההדמיה במקום: איך זה נראה בעיר</a>` : ""}
+    ${tabs("mech")}
   </section>
   <section class="work">
     <aside class="side">
@@ -230,7 +254,8 @@ function renderFile() {
       <span class="mono">מקורות</span>
       <ul>${file.refs.map(r => `<li>${r}</li>`).join("")}</ul>
     </div>
-  </section>`;
+  </section>
+  ${tabs("mech")}`;
 
   stage.querySelector(".chain").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -250,25 +275,34 @@ function renderPlace() {
   <section class="head">
     <div class="crumb">
       <a href="#">המפה</a><span>${src.topic.name}</span><span>${src.name}</span>
-      <a href="#${file.key}/0">איך המנגנון עובד</a>
     </div>
     <h1>${p.title}</h1>
     <p>${p.lead}</p>
+    ${tabs(anchor)}
   </section>
   <section class="place">
-    ${p.photo ? `<div class="modes">
-      <button type="button" data-mode="photo" class="active">תמונה</button>
-      <button type="button" data-mode="draw">חתך</button>
-    </div>` : ""}
-    <figure class="compare" style="--pos:50%" data-mode="${p.photo ? "photo" : "draw"}">
-      <div class="layer draw-l">${p.before.svg()}</div>
-      <div class="layer top draw-l">${p.after.svg()}</div>
-      ${p.photo ? `<div class="layer photo-l"><img src="${p.photo.before}" alt="${p.before.label}"></div>
-      <div class="layer top photo-l"><img src="${p.photo.after}" alt="${p.after.label}"></div>` : ""}
-      <span class="cut"></span>
-      <span class="tag tag-before">${p.before.label}</span>
-      <span class="tag tag-after">${p.after.label}</span>
-    </figure>
+    <div class="pair" style="--pos:50%">
+      ${p.photo ? `<figure class="pane" id="sec-photo">
+        <figcaption class="mono">התמונה</figcaption>
+        <div class="compare">
+          <div class="layer"><img src="${p.photo.before}" alt="${p.before.label}"></div>
+          <div class="layer top"><img src="${p.photo.after}" alt="${p.after.label}"></div>
+          <span class="cut"></span>
+          <span class="tag tag-before">${p.before.label}</span>
+          <span class="tag tag-after">${p.after.label}</span>
+        </div>
+      </figure>` : ""}
+      <figure class="pane" id="sec-schema">
+        <figcaption class="mono">החתך</figcaption>
+        <div class="compare">
+          <div class="layer">${p.before.svg()}</div>
+          <div class="layer top">${p.after.svg()}</div>
+          <span class="cut"></span>
+          <span class="tag tag-before">${p.before.label}</span>
+          <span class="tag tag-after">${p.after.label}</span>
+        </div>
+      </figure>
+    </div>
     <div class="slide">
       <button type="button" data-pos="100">${p.after.label}</button>
       <input type="range" id="pos" min="0" max="100" value="50" aria-label="מעבר בין היום למוצע">
@@ -280,13 +314,22 @@ function renderPlace() {
       <div><span class="mono">${p.before.label}</span>${list(p.before.points)}</div>
     </div>
   </section>
+  <section class="mech">
+    <a class="mini" href="#${file.key}/0" aria-label="המנגנון: ${file.insight}">${SCENES[file.scene]()}</a>
+    <div>
+      <span class="mono">המנגנון שמאחורי ההדמיה</span>
+      <h2>${file.insight}</h2>
+      <p>${file.steps.length - 2} חלקים, וכל אחד מהם הוא תשובה לתקלה אחת.</p>
+      <a class="tolink" href="#${file.key}/0">לראות אותו נבנה, תקלה אחר תקלה</a>
+    </div>
+  </section>
   <section class="scales">
     <h2>מי מחזיק איזה חלק</h2>
     <div class="three">
       ${p.scales.map(([scale, who, what]) => `<div><span class="mono">${scale}</span><strong>${who}</strong><p>${what}</p></div>`).join("")}
     </div>
   </section>
-  <section class="sheet">
+  <section class="sheet" id="sec-sheet">
     <h2>דף החלטה <span class="level">${LEVELS.reading}</span></h2>
     <div class="three">
       ${p.sheet.map(([h, a]) => `<div><span class="mono">${h}</span>${list(a)}</div>`).join("")}
@@ -295,19 +338,18 @@ function renderPlace() {
     <small>${p.note}</small>
     <div class="slide end">
       <button type="button" id="print">הדפסת הדף</button>
-      <a class="tolink" href="#${file.key}/0">חזרה לתיק המנגנון</a>
     </div>
-  </section>`;
+  </section>
+  ${tabs("")}`;
 
-  const fig = stage.querySelector(".compare");
+  const fig = stage.querySelector(".pair");
+  const mini = stage.querySelector(".mini svg");
+  mini.dataset.pic = "build"; mini.dataset.flow = "normal";
+  mini.querySelectorAll("[data-part]").forEach(el => el.classList.add("on"));
   const range = stage.querySelector("#pos");
   const set = v => { range.value = v; fig.style.setProperty("--pos", v + "%"); };
   range.addEventListener("input", () => set(range.value));
   stage.querySelectorAll("[data-pos]").forEach(b => b.addEventListener("click", () => set(b.dataset.pos)));
-  stage.querySelectorAll("[data-mode]:not(.compare)").forEach(b => b.addEventListener("click", () => {
-    fig.dataset.mode = b.dataset.mode;
-    stage.querySelectorAll(".modes button").forEach(x => x.classList.toggle("active", x === b));
-  }));
   stage.querySelector("#print").addEventListener("click", () => print());
 }
 
@@ -318,12 +360,14 @@ function render() {
   renderNav();
   if (file && view === "place") renderPlace(); else if (file) renderFile(); else renderMap();
   scrollTo(0, 0);
+  if (file && view === "place") focusAnchor();
 }
 
 addEventListener("hashchange", () => {
   const prev = file, was = view;
   readHash();
-  if (file !== prev || !file || view !== was || view === "place") render(); else enter();
+  if (file && file === prev && view === "place" && was === "place") focusAnchor();
+  else if (file !== prev || !file || view !== was) render(); else enter();
 });
 addEventListener("keydown", e => {
   if (!file || view === "place" || e.target.closest("ai-menu, input, textarea")) return;
