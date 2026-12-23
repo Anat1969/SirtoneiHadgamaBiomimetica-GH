@@ -642,7 +642,100 @@ function shore() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving, damper, glazing, intake, shore };
+function network() {
+  const food = [[400,260],[230,140],[570,150],[590,380],[240,390],[400,90]];
+  const web = [];
+  for (let i = 0; i < food.length; i++) for (let j = i + 1; j < food.length; j++)
+    web.push(`M${food[i][0]} ${food[i][1]}L${food[j][0]} ${food[j][1]}`);
+  const node = (x, y, r = 14, fill = "#fff") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#111" stroke-width="2.5"/>`;
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F2F4"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: צלחת מעבדה במבט מלמעלה -->
+  <g class="pic pic-nature">
+    <circle cx="400" cy="260" r="225" fill="#F6F1E3" stroke="#111" stroke-width="2.5"/>
+    <path d="${web.join("")}" fill="none" stroke="#CFC4A8" stroke-width="2"/>
+    <path class="flow" style="stroke:#C99700" d="M230 140L400 260L590 380M570 150L400 260M240 390L400 260"/>
+    ${food.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#E8D9A8" stroke="#111" stroke-width="2"/>`).join("")}
+    ${t(20, 40, "בהתחלה: צינורות לכל הכיוונים", "dim")}
+    ${t(500, 40, "צינור שזורם בו הרבה מתרחב")}
+    ${t(540, 505, "צינור ריק מתנוון ונעלם", "dim")}
+  </g>
+
+  <!-- היישום: רשת תחבורה במבט מלמעלה -->
+  <g class="pic pic-build">
+    <path d="M60 260L400 260" fill="none" stroke="#9AA3AE" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <path class="flow" d="M170 110L400 260M620 110L400 260M620 410L400 260"/>
+    <path class="flow branch" d="M170 410L400 260"/>
+    ${node(170,110)}${node(620,110)}${node(620,410)}${node(170,410)}${node(60,260,11)}${node(400,70,11,"#EDEDEA")}${node(400,260,20,"#111")}
+    ${t(436, 266, "מרכז", "dim")}
+    ${t(20, 232, "שכונת קצה", "dim")}
+    ${t(420, 62, "שכונה חדשה", "dim")}
+
+    <!-- 2: השוליים נמחקים -->
+    <g data-fail="2">
+      <path d="M205 240l40 40M245 240l-40 40" stroke="#C8321E" stroke-width="4"/>
+      <circle cx="60" cy="260" r="19" fill="none" stroke="#C8321E" stroke-width="3"/>
+      ${t(180, 500, "הקו החלש נמחק: השכונה מנותקת", "bad")}
+    </g>
+    <g data-part="2">
+      <path d="M72 260H380" stroke="#1F7A4D" stroke-width="5"/>
+      ${t(180, 500, "קו מינימום מובטח לכל שכונה", "good")}
+    </g>
+
+    <!-- 3: רשת שברירית -->
+    <g data-fail="3">
+      <path d="M490 165l40 40M530 165l-40 40" stroke="#C8321E" stroke-width="4"/>
+      <circle cx="620" cy="110" r="22" fill="none" stroke="#C8321E" stroke-width="3"/>
+      ${t(180, 500, "תקלה אחת מנתקת יעד שלם", "bad")}
+    </g>
+    <g data-part="3">
+      <path d="M184 110H606M620 124V396M606 410H184M170 396V124" fill="none" stroke="#1F7A4D" stroke-width="4"/>
+      ${t(180, 500, "טבעת: לכל יעד שני מסלולים", "good")}
+    </g>
+
+    <!-- 4: ביקוש שלא נמדד -->
+    <g data-fail="4">
+      <g fill="#C8321E">${[[372,52],[386,40],[414,40],[428,52],[400,34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>
+      <circle cx="400" cy="70" r="19" fill="none" stroke="#C8321E" stroke-width="3"/>
+      ${t(180, 500, "ביקוש שאין לו קו לא נמדד", "bad")}
+    </g>
+    <g data-part="4">
+      <path d="M400 82V238" stroke="#1F7A4D" stroke-width="4" stroke-dasharray="10 7"/>
+      ${t(180, 500, "קו ניסיון: פותחים, מודדים, מחליטים", "good")}
+    </g>
+
+    <!-- 5: היזון חוזר -->
+    <g data-fail="5">
+      <path d="M170 110L400 260" stroke="#C8321E" stroke-width="20" stroke-linecap="round" opacity=".45"/>
+      ${t(180, 500, "מה שמתחזק מושך עוד עומס, בלי סוף", "bad")}
+    </g>
+    <g data-part="5">
+      <path d="M302 222L322 191M478 191L498 222M478 329L498 298" stroke="#1F7A4D" stroke-width="6" stroke-linecap="round"/>
+      ${t(180, 500, "תקרה לכל ציר: העודף עובר לטבעת", "good")}
+    </g>
+
+    <!-- 6: קצב השינוי -->
+    <g data-fail="6">
+      <path d="M620 410L400 260" stroke="#C8321E" stroke-width="12" stroke-dasharray="3 12" opacity=".8"/>
+      ${t(180, 500, "העובש משנה בשעות, מסילה בעשורים", "bad")}
+    </g>
+    <g data-part="6">
+      <path d="M170 410L400 260" stroke="#1F7A4D" stroke-width="10" stroke-dasharray="14 10" opacity=".55"/>
+      ${t(180, 500, "קודם תדירות ונתיב צבוע, מסילה בסוף", "good")}
+    </g>
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper, glazing, intake, shore, network };
+
 
 
 
