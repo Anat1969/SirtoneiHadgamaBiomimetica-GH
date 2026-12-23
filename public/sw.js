@@ -1,5 +1,5 @@
 /* הדף תמיד מהרשת כשאפשר, נכסים מהמטמון. בכל שינוי בקבצים במטמון: להעלות את CACHE */
-const CACHE = "tik-manganon-v14";
+const CACHE = "tik-manganon-v15";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
