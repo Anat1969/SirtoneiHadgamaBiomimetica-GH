@@ -176,7 +176,9 @@ function renderFile() {
     <figure class="draw">
       ${SCENES[file.scene]()}
       <figcaption>
-        <span class="key air">זרימה</span><span class="key wind">סביבה</span>
+        ${file.legend
+          ? file.legend.map(([l, c]) => `<span class="key custom" style="--c:${c}">${l}</span>`).join("")
+          : `<span class="key air">זרימה</span><span class="key wind">סביבה</span>`}
         <span class="key bad">תקלה</span><span class="key good">חלק שנולד</span>
       </figcaption>
     </figure>

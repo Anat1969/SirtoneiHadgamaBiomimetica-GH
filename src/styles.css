@@ -112,6 +112,13 @@ figcaption { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 16px; font-
 @keyframes quake { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
 .peck { animation: peck .5s ease-in infinite alternate; }
 @keyframes peck { from { transform: translateX(-26px); } to { transform: translateX(14px); } }
+.ray { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 14; animation: flow 1s linear infinite; transition: opacity .5s; }
+.ray.white { stroke: #777; } .ray.blue { stroke: var(--air); stroke-width: 7; } .ray.fade { opacity: .35; }
+.ray.vis { stroke: #E0A800; } .ray.ir { stroke: #A03A8C; }
+.ray.leak { opacity: 0; }
+.scene[data-flow="leak"] .ray.leak { opacity: 1; }
+.scene[data-flow="leak"] .ray.bounce { opacity: .1; }
+.key.custom::before { background: var(--c); }
 [data-part], [data-fail] { opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; }
 [data-part].on, [data-fail].on { opacity: 1; visibility: visible; }
 [data-part].on:not(.new) .lbl { opacity: .0; }

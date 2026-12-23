@@ -335,6 +335,114 @@ function damper() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving, damper };
+function glazing() {
+  const trees = [250, 400, 550];
+  const shelves = [176, 212, 248, 284, 320, 356, 392];
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF1F5"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: חתך בקשקש של הכנף -->
+  <g class="pic pic-nature">
+    <rect y="420" width="800" height="100" fill="#CDBFA8"/>
+    <path d="M0 420H800" stroke="#111" stroke-width="2.5"/>
+    ${trees.map(x => `<rect x="${x - 6}" y="160" width="12" height="260" fill="#B9A58C" stroke="#111" stroke-width="1.5"/>
+      ${shelves.map(y => `<rect x="${x - 48}" y="${y}" width="96" height="12" fill="#D9CDB8" stroke="#111" stroke-width="1.5"/>`).join("")}`).join("")}
+    <path class="ray white" d="M110 30L400 176"/>
+    <path class="ray blue" d="M400 176L690 30"/>
+    <path class="ray white fade" d="M400 190V410"/>
+    ${t(560, 110, "רק הכחול מוחזר")}
+    ${t(20, 130, "אור לבן נכנס")}
+    ${t(20, 470, "אין פיגמנט כחול: רק סידור", "dim")}
+    ${t(440, 470, "שאר הצבעים נבלעים", "dim")}
+    ${t(610, 300, "מדפים בעובי אורך גל", "dim")}
+  </g>
+
+  <!-- היישום: חתך בחזית מזוגגת -->
+  <g class="pic pic-build">
+    <rect y="460" width="800" height="60" fill="url(#soil)"/>
+    <path d="M0 460H800" stroke="#111" stroke-width="2.5"/>
+    <rect x="400" y="80" width="400" height="380" fill="#fff"/>
+    <path d="M380 80H800" stroke="#111" stroke-width="6"/>
+    <rect x="380" y="80" width="20" height="380" fill="#DDEAF2" stroke="#111" stroke-width="2"/>
+    <path d="M374 84V456M368 84V456" stroke="#111" stroke-width="2.5"/>
+    <circle cx="80" cy="70" r="26" fill="#FFE45C" stroke="#111" stroke-width="1.5"/>
+
+    <path class="ray vis" d="M112 86L380 250L760 452"/>
+    <path class="ray ir" d="M106 104L366 300"/>
+    <path class="ray ir bounce" d="M366 300L150 452"/>
+    <path class="ray ir leak" d="M366 300L690 452"/>
+
+    <!-- 2: אבק ושריטות -->
+    <g data-fail="2">
+      <g class="soot">${[120, 200, 280, 360, 430].map(y => `<circle cx="362" cy="${y}" r="4"/>`).join("")}</g>
+      ${t(20, 250, "אבק ושריטות: החום חודר", "bad")}
+    </g>
+    <g data-part="2">
+      <rect x="368" y="82" width="10" height="376" fill="#EEF1F5"/>
+      <rect x="430" y="80" width="16" height="380" fill="#DDEAF2" stroke="#111" stroke-width="2"/>
+      <rect x="400" y="84" width="6" height="372" fill="#1F7A4D"/>
+      ${t(470, 150, "הציפוי בתוך זיגוג כפול, מוגן", "good")}
+    </g>
+
+    <!-- 3: זווית -->
+    <g data-fail="3">
+      <circle cx="300" cy="26" r="20" fill="#FFE45C" stroke="#C8321E" stroke-width="3"/>
+      <path class="ray ir" d="M312 44L378 190L500 452"/>
+      ${t(20, 250, "שמש גבוהה: הפס זז והחום חודר", "bad")}
+    </g>
+    <g data-part="3">
+      <rect x="270" y="76" width="110" height="10" fill="#1F7A4D"/>
+      ${t(120, 60, "כנף הצללה לשמש גבוהה", "good")}
+    </g>
+
+    <!-- 4: חורף -->
+    <g data-fail="4">
+      <path d="M560 300h90M605 255v90M573 268l64 64M637 268l-64 64" stroke="#2F6FDE" stroke-width="3"/>
+      ${t(470, 240, "חורף: גם החום הרצוי נשאר בחוץ", "bad")}
+    </g>
+    <g data-part="4">
+      <rect x="446" y="456" width="354" height="18" fill="#1F7A4D"/>
+      ${t(470, 440, "רצפה כהה ומסיבית קולטת את האור", "good")}
+    </g>
+
+    <!-- 5: סנוור ברחוב -->
+    <g data-fail="5">
+      <circle cx="140" cy="404" r="12" fill="#555"/><path d="M140 416v30M124 426h32" stroke="#555" stroke-width="5"/>
+      <path d="M112 380l56 56M168 380l-56 56" stroke="#C8321E" stroke-width="3"/>
+      ${t(20, 350, "ההחזר נוחת על הרחוב", "bad")}
+    </g>
+    <g data-part="5">
+      <path d="M362 300L60 330M362 300L120 200M362 300L230 452" fill="none" stroke="#1F7A4D" stroke-width="2.5" stroke-dasharray="3 8"/>
+      ${t(20, 500, "פני זכוכית מפזרים: ההחזר מתפזר", "good")}
+    </g>
+
+    <!-- 6: ציפורים -->
+    <g data-fail="6">
+      <path d="M250 150q14-16 28 0q14-16 28 0" fill="none" stroke="#111" stroke-width="4"/>
+      <path d="M344 136l28 28M372 136l-28 28" stroke="#C8321E" stroke-width="4"/>
+      ${t(20, 120, "ציפורים לא רואות זכוכית מחזירה", "bad")}
+    </g>
+    <g data-part="6">
+      ${[110, 150, 190, 230, 270, 310, 350, 390, 430].map(y => `<circle cx="363" cy="${y}" r="3.5" fill="#1F7A4D"/>`).join("")}
+      ${t(20, 500, "דוגמה בעל־סגול, שציפורים רואות", "good")}
+    </g>
+
+    ${t(600, 60, "פנים: אור בלי החום", "dim")}
+    ${t(480, 500, "שכבות דקות על הזכוכית", "dim")}
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper, glazing };
+
 
 
