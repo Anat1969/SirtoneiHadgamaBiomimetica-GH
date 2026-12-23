@@ -1,6 +1,7 @@
 import "./styles.css";
 import { FILES, LEVELS } from "./data.js";
 import { SCENES } from "./scenes.js";
+import { PLACES } from "./places.js";
 import CATALOG from "./catalog.json";
 
 const BIOMATIC = "https://biomatic-weld.vercel.app";
@@ -31,6 +32,7 @@ function nextInLine() {
 
 let file = null;
 let step = 0;
+let view = "steps";
 let phase = "fix";
 let failTimer = null;
 let playTimer = null;
@@ -38,6 +40,7 @@ let playTimer = null;
 function readHash() {
   const [k, s] = decodeURIComponent(location.hash.slice(1)).split("/");
   file = fileOf(k) || null;
+  view = file && s === "place" && PLACES[file.key] ? "place" : "steps";
   const n = parseInt(s, 10);
   step = file && Number.isFinite(n) ? Math.min(Math.max(n, 0), file.steps.length - 1) : 0;
 }
@@ -159,6 +162,7 @@ function renderFile() {
     </div>
     <h1>${file.insight}</h1>
     <p>${file.lead}</p>
+    ${PLACES[file.key] ? `<a class="tolink" href="#${file.key}/place">ההדמיה במקום: איך זה נראה בעיר</a>` : ""}
   </section>
   <section class="work">
     <aside class="side">
@@ -211,22 +215,80 @@ function renderFile() {
   enter();
 }
 
+function renderPlace() {
+  const src = sourceOf(file.key);
+  const p = PLACES[file.key];
+  const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  stage.innerHTML = `
+  <section class="head">
+    <div class="crumb">
+      <a href="#">המפה</a><span>${src.topic.name}</span><span>${src.name}</span>
+      <a href="#${file.key}/0">איך המנגנון עובד</a>
+    </div>
+    <h1>${p.title}</h1>
+    <p>${p.lead}</p>
+  </section>
+  <section class="place">
+    <figure class="compare" style="--pos:50%">
+      <div class="layer">${p.before.svg()}</div>
+      <div class="layer top">${p.after.svg()}</div>
+      <span class="cut"></span>
+      <span class="tag tag-before">${p.before.label}</span>
+      <span class="tag tag-after">${p.after.label}</span>
+    </figure>
+    <div class="slide">
+      <button type="button" data-pos="100">${p.after.label}</button>
+      <input type="range" id="pos" min="0" max="100" value="50" aria-label="מעבר בין היום למוצע">
+      <button type="button" data-pos="0">${p.before.label}</button>
+    </div>
+    <div class="two">
+      <div><span class="mono">${p.after.label}</span>${list(p.after.points)}</div>
+      <div><span class="mono">${p.before.label}</span>${list(p.before.points)}</div>
+    </div>
+  </section>
+  <section class="scales">
+    <h2>מי מחזיק איזה חלק</h2>
+    <div class="three">
+      ${p.scales.map(([scale, who, what]) => `<div><span class="mono">${scale}</span><strong>${who}</strong><p>${what}</p></div>`).join("")}
+    </div>
+  </section>
+  <section class="sheet">
+    <h2>דף החלטה <span class="level">${LEVELS.reading}</span></h2>
+    <div class="three">
+      ${p.sheet.map(([h, a]) => `<div><span class="mono">${h}</span>${list(a)}</div>`).join("")}
+    </div>
+    <p class="first"><span class="mono">הצעד הראשון</span><mark>${p.first}</mark></p>
+    <small>${p.note}</small>
+    <div class="slide end">
+      <button type="button" id="print">הדפסת הדף</button>
+      <a class="tolink" href="#${file.key}/0">חזרה לתיק המנגנון</a>
+    </div>
+  </section>`;
+
+  const fig = stage.querySelector(".compare");
+  const range = stage.querySelector("#pos");
+  const set = v => { range.value = v; fig.style.setProperty("--pos", v + "%"); };
+  range.addEventListener("input", () => set(range.value));
+  stage.querySelectorAll("[data-pos]").forEach(b => b.addEventListener("click", () => set(b.dataset.pos)));
+  stage.querySelector("#print").addEventListener("click", () => print());
+}
+
 function render() {
   clearTimeout(failTimer);
   clearInterval(playTimer);
   playTimer = null;
   renderNav();
-  if (file) renderFile(); else renderMap();
+  if (file && view === "place") renderPlace(); else if (file) renderFile(); else renderMap();
   scrollTo(0, 0);
 }
 
 addEventListener("hashchange", () => {
-  const prev = file;
+  const prev = file, was = view;
   readHash();
-  if (file !== prev || !file) render(); else enter();
+  if (file !== prev || !file || view !== was || view === "place") render(); else enter();
 });
 addEventListener("keydown", e => {
-  if (!file || e.target.closest("ai-menu, input, textarea")) return;
+  if (!file || view === "place" || e.target.closest("ai-menu, input, textarea")) return;
   if (e.key === "ArrowLeft") go(step + 1);
   if (e.key === "ArrowRight") go(step - 1);
 });
