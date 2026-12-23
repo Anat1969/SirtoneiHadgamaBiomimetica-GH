@@ -102,6 +102,16 @@ figcaption { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 16px; font-
 .runoff { fill: none; stroke: var(--bad); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 16; animation: flow .5s linear infinite; }
 .soot.drop circle { animation-name: sink; }
 @keyframes sink { from { transform: translateY(-24px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(24px); opacity: 0; } }
+.frame { --amp: 1deg; transform-box: fill-box; transform-origin: bottom center; animation: sway .9s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: skewX(calc(var(--amp) * -1)); } to { transform: skewX(var(--amp)); } }
+.scene[data-flow="big"] .frame { --amp: 5deg; }
+.scene[data-flow="over"] .frame { --amp: 0deg; }
+.scene[data-flow="lean"] .frame { animation: none; transform: skewX(6deg); }
+.scene[data-flow="lean"] .quake { animation: none; }
+.quake { animation: quake .45s ease-in-out infinite alternate; }
+@keyframes quake { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+.peck { animation: peck .5s ease-in infinite alternate; }
+@keyframes peck { from { transform: translateX(-26px); } to { transform: translateX(14px); } }
 [data-part], [data-fail] { opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; }
 [data-part].on, [data-fail].on { opacity: 1; visibility: visible; }
 [data-part].on:not(.new) .lbl { opacity: .0; }

@@ -243,5 +243,98 @@ function paving() {
 </svg>`;
 }
 
-export const SCENES = { ventilation, paving };
+function damper() {
+  const floors = [120, 200, 280, 360];
+  const stories = [[440, 360], [360, 280], [280, 200], [200, 120]];
+  return `
+<svg class="scene" viewBox="0 0 800 520" role="img" aria-label="תשריט המנגנון">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF1F5"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9D4CA"/><stop offset="1" stop-color="#F3F1EC"/>
+    </linearGradient>
+    <pattern id="spongy" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#F6EFE2"/><circle cx="4.5" cy="4.5" r="2.4" fill="none" stroke="#9D8F78" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- הטבע: ראש הנקר -->
+  <g class="pic pic-nature">
+    <rect x="628" width="110" height="520" fill="#B9A58C" stroke="#111" stroke-width="2.5"/>
+    <path d="M650 60v90M690 200v120M662 380v90M712 40v60" stroke="#8C7A62" stroke-width="2"/>
+    <g transform="translate(-237 -90) scale(1.4)">
+    <g class="peck">
+      <path d="M455 268C420 345 300 345 296 250C294 165 400 148 452 228" fill="none" stroke="#7A4E8A" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="380" cy="250" r="78" fill="#F4F1EC" stroke="#111" stroke-width="2.5"/>
+      <ellipse cx="436" cy="250" rx="20" ry="50" fill="url(#spongy)" stroke="#111" stroke-width="1.2"/>
+      <ellipse cx="368" cy="246" rx="36" ry="28" fill="#E7B9B0" stroke="#111" stroke-width="1.5"/>
+      <path d="M455 228L612 250L455 272Z" fill="#fff" stroke="#111" stroke-width="2.5"/>
+      <path d="M455 250H612" stroke="#111" stroke-width="1.5"/>
+      <path d="M455 228L612 250L455 250Z" fill="#D8D2C6"/>
+      <circle cx="430" cy="214" r="5" fill="#111"/>
+      <path class="flow" d="M612 250H470C440 345 300 345 296 250"/>
+    </g>
+    </g>
+    ${t(20, 90, "לשון ארוכה עוטפת את הגולגולת")}
+    ${t(20, 450, "מוח קטן: סופג מעט אנרגיה")}
+    ${t(330, 130, "עצם ספוגית מאחורי המקור", "dim")}
+    ${t(440, 350, "מקור בשתי שכבות", "dim")}
+  </g>
+
+  <!-- היישום: שלד בניין ברעידה -->
+  <g class="pic pic-build">
+    <rect y="440" width="800" height="80" fill="url(#soil)"/>
+    <path d="M0 440H800" stroke="#111" stroke-width="2.5"/>
+    <g class="quake"><path d="M120 472H680M140 462l-20 10 20 10M660 462l20 10-20 10" fill="none" stroke="#9AA3AE" stroke-width="3"/></g>
+
+    <g class="frame">
+      <path d="M280 440V120H520V440" fill="none" stroke="#111" stroke-width="6"/>
+      ${floors.slice(1).map(y => `<path d="M280 ${y}H520" stroke="#111" stroke-width="5"/>`).join("")}
+      ${stories.map(([b, a]) => `<path d="M290 ${b - 4}L510 ${a + 4}" stroke="#111" stroke-width="2.5"/>
+        <g transform="translate(400 ${(a + b) / 2}) rotate(-20)"><rect x="-30" y="-9" width="60" height="18" fill="#111"/><rect x="-18" y="-4" width="36" height="8" fill="#fff"/></g>`).join("")}
+      <path class="flow" d="M280 440V124"/><path class="flow" d="M520 440V124"/>
+      ${stories.map(([b, a]) => `<path class="flow branch" d="M290 ${b - 4}L366 ${b - 4 - 27}"/>`).join("")}
+
+      <g data-fail="2">${stories.slice(0, 2).map(([b, a]) => `<path d="M496 ${a + 20}l28-28M496 ${a - 8}l28 28" stroke="#C8321E" stroke-width="5"/>`).join("")}</g>
+      <g data-part="2">${stories.map(([b, a]) => `<rect x="280" y="${b - 22}" width="22" height="22" fill="#1F7A4D"/><rect x="498" y="${a}" width="22" height="22" fill="#1F7A4D"/>`).join("")}</g>
+
+      <g data-part="3"><rect x="524" y="120" width="14" height="320" fill="#1F7A4D"/></g>
+
+      <g data-fail="4"><path class="heat" d="M330 100q10-12 0-24M400 100q10-12 0-24M470 100q10-12 0-24"/></g>
+      <g data-part="4">
+        <rect x="262" y="420" width="276" height="8" fill="#111"/>
+        ${[266, 384, 502].map(x => `<rect x="${x}" y="428" width="32" height="12" fill="#1F7A4D"/><path d="M${x} 432h32M${x} 436h32" stroke="#fff" stroke-width="1.2"/>`).join("")}
+      </g>
+
+      <g data-part="5"><path d="M300 436V124M500 436V124" stroke="#1F7A4D" stroke-width="3" stroke-dasharray="10 6"/></g>
+
+      <g data-fail="6">${stories.map(([b, a]) => `<g transform="translate(400 ${(a + b) / 2}) rotate(-20)"><rect x="-30" y="-9" width="60" height="18" fill="#C8321E"/></g>`).join("")}</g>
+      <g data-part="6">${stories.map(([b, a]) => `<g transform="translate(400 ${(a + b) / 2}) rotate(-20)"><circle cx="-38" r="6" fill="#1F7A4D"/><circle cx="38" r="6" fill="#1F7A4D"/></g>`).join("")}</g>
+    </g>
+
+    <g data-fail="3"><path d="M280 440L250 360H490L520 440" fill="none" stroke="#C8321E" stroke-width="4" stroke-dasharray="9 6"/></g>
+    <g data-fail="5"><path d="M280 440L246 120H486L520 440" fill="none" stroke="#C8321E" stroke-width="4" stroke-dasharray="9 6"/></g>
+
+    <g data-fail="2">${t(570, 250, "החיבור נשבר ראשון", "bad")}</g>
+    <g data-part="2">${t(570, 250, "חיבורים חזקים מהבולם", "good")}</g>
+    <g data-fail="3">${t(20, 400, "קומה רכה: כל התזוזה כאן", "bad")}</g>
+    <g data-part="3">${t(570, 250, "עמוד שדרה קשיח", "good")}</g>
+    <g data-fail="4">${t(570, 90, "הרעידה עוברת למעלה", "bad")}</g>
+    <g data-part="4">${t(570, 420, "מבודדים בבסיס", "good")}</g>
+    <g data-fail="5">${t(20, 250, "הבניין נשאר עקום", "bad")}</g>
+    <g data-part="5">${t(570, 250, "כבל מתוח שמחזיר למרכז", "good")}</g>
+    <g data-fail="6">${t(570, 250, "הבולמים שחוקים", "bad")}</g>
+    <g data-part="6">${t(570, 250, "בולם בברגים, מוחלף", "good")}</g>
+
+    ${t(20, 500, "האדמה זזה", "dim")}
+    ${t(570, 160, "בולם בכל קומה", "dim")}
+  </g>
+</svg>`;
+}
+
+export const SCENES = { ventilation, paving, damper };
+
 
